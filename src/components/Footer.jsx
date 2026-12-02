@@ -1,11 +1,13 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { MapPin, Mail, Phone, MessageSquare, ExternalLink, ArrowUpRight } from "lucide-react";
 import { clubInfo } from "../data/clubInfo";
 import { technicalDomains } from "../data/domains";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const location = useLocation();
+  const isHome = location.pathname === "/";
 
   const navLinks = [
     { name: "Home", path: "/" },
@@ -19,12 +21,37 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-[#030612]/95 backdrop-blur-2xl border-t border-white/[0.08] relative pt-16 pb-12 overflow-hidden text-steel-light">
+    <footer className={`bg-[#030612]/95 backdrop-blur-2xl border-t border-white/[0.08] relative overflow-hidden text-steel-light ${isHome ? "py-4 sm:pt-16 sm:pb-12" : "pt-16 pb-12"}`}>
       {/* Subtle top indicator line with cyan drop-glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] max-w-full h-[1px] bg-gradient-to-r from-transparent via-cyan/50 to-transparent shadow-[0_0_20px_rgba(18,181,226,0.6)] pointer-events-none" />
       <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-96 h-32 bg-cyan/10 rounded-full blur-[100px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      {/* Minimal Mobile Footer Strip on Landing Page */}
+      {isHome && (
+        <div className="sm:hidden max-w-7xl mx-auto px-5 flex items-center justify-between text-[11px] font-mono text-steel-light relative z-10">
+          <span>&copy; {currentYear} Circuitron</span>
+          <div className="flex items-center gap-4">
+            <a
+              href={`mailto:${clubInfo.contact.email}`}
+              className="hover:text-cyan transition-colors"
+              aria-label="Email Circuitron"
+            >
+              Email
+            </a>
+            <a
+              href={clubInfo.contact.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-cyan hover:underline"
+              aria-label="WhatsApp Community Desk"
+            >
+              WhatsApp
+            </a>
+          </div>
+        </div>
+      )}
+
+      <div className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 ${isHome ? "hidden sm:block" : ""}`}>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-white/[0.08]">
           
           {/* Brand & Mission (5 cols) */}

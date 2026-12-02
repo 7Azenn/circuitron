@@ -43,11 +43,21 @@ const HERO_WORDS = [
   "Custom Silicon PCBs.",
 ];
 
+const MOBILE_HERO_WORDS = [
+  "Hardware.",
+  "Robotics.",
+  "Smart IoT.",
+  "Custom PCBs.",
+];
+
 export default function Home() {
   const [selectedPhoto, setSelectedPhoto] = useState(null);
   const [currentPhotoIdx, setCurrentPhotoIdx] = useState(0);
   const [activeDomainIdx, setActiveDomainIdx] = useState(0);
   const [wordIdx, setWordIdx] = useState(0);
+  const [mobileBuildIdx, setMobileBuildIdx] = useState(0);
+
+  const mobileSpotlights = projects.slice(0, 3);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -55,6 +65,13 @@ export default function Home() {
     }, 2500);
     return () => clearInterval(timer);
   }, []);
+
+  useEffect(() => {
+    const buildTimer = setInterval(() => {
+      setMobileBuildIdx((prev) => (prev + 1) % mobileSpotlights.length);
+    }, 3600);
+    return () => clearInterval(buildTimer);
+  }, [mobileSpotlights.length]);
 
   const featuredProjects = projects.slice(0, 4);
   const featuredGallery = galleryItems.slice(0, 6);
@@ -76,35 +93,44 @@ export default function Home() {
   };
 
   return (
-    <div className="text-offwhite min-h-screen relative z-10">
+    <div className="text-offwhite sm:min-h-screen relative z-10">
       
       {/* =========================================================================
           SECTION B — HERO: THE HARDWARE FRONTIER
           ========================================================================= */}
-      <section className="relative min-h-[92vh] flex items-center pt-24 pb-16 sm:pt-28 sm:pb-24 border-b border-white/[0.08] overflow-hidden bg-radial-hero">
+      <section className="relative min-h-[calc(100svh-3.5rem)] sm:min-h-[92vh] flex items-center pt-24 pb-6 sm:pt-28 sm:pb-24 border-b border-white/[0.06] overflow-hidden bg-radial-hero">
         
+        {/* Mobile Subtle Ambient Glow */}
+        <div className="sm:hidden absolute top-10 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full bg-cyan/10 blur-[95px] pointer-events-none" />
+
         {/* Subtle accent glow line in Circuitron Cyan */}
         <motion.div
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
           transition={{ duration: shouldReduceMotion ? 0 : 0.8, ease: easeCurve }}
-          className="absolute top-0 left-0 w-64 h-[2px] bg-gradient-to-r from-cyan via-[#56D4F7] to-transparent shadow-[0_0_15px_rgba(18,181,226,0.8)] pointer-events-none origin-left"
+          className="hidden sm:block absolute top-0 left-0 w-64 h-[2px] bg-gradient-to-r from-cyan via-[#56D4F7] to-transparent shadow-[0_0_15px_rgba(18,181,226,0.8)] pointer-events-none origin-left"
         />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center">
             
             {/* Left Column: Mission, Headlines & Real Metrics (5 cols) */}
-            <div className="lg:col-span-5 space-y-4 sm:space-y-6">
+            <div className="lg:col-span-5 space-y-5 sm:space-y-6">
               
-              {/* Technical Metadata & Lab Status Bar */}
+              {/* Mobile Minimal Eyebrow */}
+              <div className="sm:hidden flex items-center gap-2 text-[11px] font-mono tracking-[0.16em] uppercase text-white/80">
+                <span className="w-1.5 h-1.5 rounded-full bg-cyan animate-pulse"></span>
+                <span>RVSCET · EST. 2018</span>
+              </div>
+
+              {/* Desktop Technical Metadata & Lab Status Bar */}
               <motion.div
                 initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.1, ease: easeCurve }}
-                className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-cyan/10 border border-cyan/30 text-xs font-mono text-cyan backdrop-blur-md shadow-[0_0_15px_rgba(18,181,226,0.2)]"
+                className="hidden sm:inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan/10 border border-cyan/30 text-xs font-mono text-cyan backdrop-blur-md shadow-[0_0_15px_rgba(18,181,226,0.2)]"
               >
-                <span className="w-2 h-2 rounded-full bg-cyan animate-pulse"></span>
+                <span className="w-2 h-2 rounded-full bg-cyan animate-pulse shrink-0"></span>
                 <span className="text-white font-medium">RVSCET JAMSHEDPUR</span>
                 <span className="text-white/30">•</span>
                 <span className="text-cyan font-bold uppercase tracking-wider">OFFICIAL HARDWARE SOCIETY</span>
@@ -117,7 +143,26 @@ export default function Home() {
                 transition={{ duration: 0.55, delay: 0.2, ease: easeCurve }}
                 className="space-y-2 sm:space-y-3"
               >
-                <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-display font-extrabold text-white tracking-tight leading-[1.08] sm:leading-[1.04]">
+                {/* Mobile Crisp 3-Line Locked Headline */}
+                <h1 className="sm:hidden text-[2.15rem] leading-[1.06] font-display font-bold text-white tracking-tight">
+                  Where Curiosity <br />
+                  Becomes{" "}
+                  <AnimatePresence mode="wait">
+                    <motion.span
+                      key={MOBILE_HERO_WORDS[wordIdx % MOBILE_HERO_WORDS.length]}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.25 }}
+                      className="text-gradient-cyan inline-block"
+                    >
+                      {MOBILE_HERO_WORDS[wordIdx % MOBILE_HERO_WORDS.length]}
+                    </motion.span>
+                  </AnimatePresence>
+                </h1>
+
+                {/* Desktop Headline */}
+                <h1 className="hidden sm:block text-5xl lg:text-6xl xl:text-7xl font-display font-extrabold text-white tracking-tight leading-[1.04]">
                   Where Curiosity <br />
                   Becomes{" "}
                   <AnimatePresence mode="wait">
@@ -135,19 +180,10 @@ export default function Home() {
                 </h1>
               </motion.div>
 
-              {/* Mobile: Punchy Cyber Feature Pills (Replaces Wall-of-Text Paragraph) */}
-              <div className="flex sm:hidden items-center gap-2 flex-wrap pt-1">
-                <span className="px-3 py-1 rounded-full text-xs font-mono bg-cyan/15 border border-cyan/40 text-cyan font-semibold flex items-center gap-1.5 shadow-sm">
-                  <span className="w-1.5 h-1.5 rounded-full bg-cyan animate-pulse"></span>
-                  Autonomous Rovers
-                </span>
-                <span className="px-3 py-1 rounded-full text-xs font-mono bg-white/[0.05] border border-white/10 text-white font-medium">
-                  Combat Robotics
-                </span>
-                <span className="px-3 py-1 rounded-full text-xs font-mono bg-cyan/10 border border-cyan/30 text-cyan font-semibold">
-                  Custom Silicon PCBs
-                </span>
-              </div>
+              {/* Mobile Only: Clean One-Line Subtitle */}
+              <p className="sm:hidden text-sm text-steel-light/90 font-sans leading-relaxed">
+                Student-led Electronics, Robotics &amp; IoT Lab.
+              </p>
 
               {/* Desktop Only: Full Narrative Paragraph & Statement */}
               <motion.p
@@ -168,44 +204,109 @@ export default function Home() {
                 "{clubInfo.statement}"
               </motion.div>
 
+              {/* Mobile Only: Single Clean Hardware Showcase */}
+              {(() => {
+                const activeBuild = mobileSpotlights[mobileBuildIdx];
+                return (
+                  <div className="sm:hidden space-y-2.5 pt-1">
+                    <Link
+                      to={`/projects#${activeBuild.id}`}
+                      className="block relative h-48 rounded-2xl overflow-hidden border border-white/10 bg-[#060d1b] shadow-[0_18px_40px_rgba(0,0,0,0.55)]"
+                    >
+                      <AnimatePresence mode="wait">
+                        <motion.img
+                          key={activeBuild.id}
+                          src={activeBuild.image}
+                          alt={activeBuild.title}
+                          initial={{ opacity: 0, scale: 1.03 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0 }}
+                          transition={{ duration: 0.35, ease: easeCurve }}
+                          className="w-full h-full object-cover object-[50%_68%]"
+                        />
+                      </AnimatePresence>
+
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#040915] via-[#040915]/35 to-transparent" />
+
+                      <div className="absolute bottom-3.5 left-4 right-4 z-10 flex items-end justify-between gap-3">
+                        <div className="min-w-0">
+                          <span className="text-[10px] font-mono uppercase tracking-wider text-cyan block">
+                            {activeBuild.domain}
+                          </span>
+                          <p className="font-display font-semibold text-sm text-white truncate">
+                            {activeBuild.title}
+                          </p>
+                        </div>
+                        <span className="w-7 h-7 rounded-full bg-white/15 backdrop-blur-md border border-white/20 flex items-center justify-center text-white shrink-0">
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </span>
+                      </div>
+                    </Link>
+
+                    <div className="flex items-center justify-center gap-1.5">
+                      {mobileSpotlights.map((item, idx) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => setMobileBuildIdx(idx)}
+                          aria-label={`View ${item.title}`}
+                          className={`h-1 rounded-full transition-all duration-300 ${
+                            idx === mobileBuildIdx ? "w-5 bg-cyan" : "w-1.5 bg-white/20"
+                          }`}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
+
               {/* Action Buttons */}
               <motion.div
                 initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: 0.45, ease: easeCurve }}
-                className="pt-1 flex items-center gap-3"
+                className="grid grid-cols-2 sm:flex items-center gap-3"
               >
-                <Link to="/projects" className="btn-glow-cyan text-xs sm:text-sm py-2 sm:py-2.5 px-4 sm:px-6">
+                <Link
+                  to="/projects"
+                  className="sm:hidden inline-flex items-center justify-center gap-1.5 bg-cyan hover:bg-cyan-bright text-[#040a14] font-display font-bold text-xs py-3 px-4 rounded-full transition-all active:scale-[0.98]"
+                >
                   <span>Explore Projects</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                  <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
                 </Link>
 
-                <Link to="/join" className="btn-glass text-xs sm:text-sm py-2 sm:py-2.5 px-4 sm:px-5">
+                <Link to="/projects" className="hidden sm:inline-flex btn-glow-cyan text-sm py-2.5 px-6">
+                  <span>Explore Projects</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+
+                <Link
+                  to="/join"
+                  className="sm:hidden inline-flex items-center justify-center gap-1.5 bg-white/[0.06] hover:bg-white/[0.1] border border-white/15 text-white font-display font-medium text-xs py-3 px-4 rounded-full transition-all active:scale-[0.98]"
+                >
                   <span>Join Club</span>
-                  <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-cyan" />
+                  <ChevronRight className="w-3.5 h-3.5 text-cyan" />
+                </Link>
+
+                <Link to="/join" className="hidden sm:inline-flex btn-glass text-sm py-2.5 px-5">
+                  <span>Join Club</span>
+                  <ChevronRight className="w-4 h-4 text-cyan" />
                 </Link>
               </motion.div>
 
-              {/* Mobile: Compact Single-Row Cyber Metric Strip */}
-              <div className="sm:hidden flex items-center justify-between p-3.5 rounded-2xl glass-card border-white/10 text-center font-mono">
+              {/* Mobile Only: Clean Editorial Stats Strip */}
+              <div className="sm:hidden pt-4 border-t border-white/[0.08] grid grid-cols-3 text-center">
                 <div>
-                  <span className="font-display font-extrabold text-base text-cyan block">500+</span>
-                  <span className="text-[9px] text-steel-light uppercase">Mentored</span>
+                  <span className="font-display font-bold text-lg text-white block tabular-nums">500+</span>
+                  <span className="text-[10px] font-mono text-steel-light uppercase tracking-wider">Mentored</span>
                 </div>
-                <span className="text-white/20">|</span>
-                <div>
-                  <span className="font-display font-extrabold text-base text-white block">18+</span>
-                  <span className="text-[9px] text-steel-light uppercase">Prototypes</span>
+                <div className="border-x border-white/[0.08]">
+                  <span className="font-display font-bold text-lg text-cyan block tabular-nums">18+</span>
+                  <span className="text-[10px] font-mono text-steel-light uppercase tracking-wider">Prototypes</span>
                 </div>
-                <span className="text-white/20">|</span>
                 <div>
-                  <span className="font-display font-extrabold text-base text-cyan block">5</span>
-                  <span className="text-[9px] text-steel-light uppercase">Domains</span>
-                </div>
-                <span className="text-white/20">|</span>
-                <div>
-                  <span className="font-display font-extrabold text-base text-white block">2018</span>
-                  <span className="text-[9px] text-steel-light uppercase">Founded</span>
+                  <span className="font-display font-bold text-lg text-white block tabular-nums">5</span>
+                  <span className="text-[10px] font-mono text-steel-light uppercase tracking-wider">Domains</span>
                 </div>
               </div>
 
@@ -238,12 +339,12 @@ export default function Home() {
 
             </div>
 
-            {/* Right Column: Interactive Hardware Holodeck (7 cols) */}
+            {/* Right Column: Interactive Hardware Holodeck (7 cols, Desktop/Tablet Only) */}
             <motion.div
               initial={{ opacity: 0, scale: shouldReduceMotion ? 1 : 0.98, y: shouldReduceMotion ? 0 : 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.35, ease: easeCurve }}
-              className="lg:col-span-7 relative"
+              className="hidden sm:block lg:col-span-7 relative"
             >
               <HeroHardwareDeck />
             </motion.div>
@@ -251,6 +352,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Desktop & Tablet Only: Extended Landing Page Sections */}
+      <div className="hidden sm:block">
 
       {/* =========================================================================
           SECTION C — ABOUT CIRCUITRON & ENGINEERING STANDARDS
@@ -1172,6 +1276,8 @@ export default function Home() {
 
         </div>
       </section>
+
+      </div>
 
       {/* Lightbox for Gallery Preview */}
       {selectedPhoto && (
