@@ -94,10 +94,22 @@ export default function Activities() {
 
                 <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono text-steel-light">
                   <span className="text-white/60">{up.eligibility}</span>
-                  <Link to="/join" className="text-cyan hover:underline flex items-center gap-1 font-semibold group-hover:translate-x-0.5 transition-transform">
-                    <span>Attend Session</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+                  {up.registrationUrl ? (
+                    <a
+                      href={up.registrationUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-emerald-300 hover:text-white hover:underline flex items-center gap-1 font-semibold"
+                    >
+                      <span>Register via Form</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  ) : (
+                    <Link to="/join" className="text-cyan hover:underline flex items-center gap-1 font-semibold group-hover:translate-x-0.5 transition-transform">
+                      <span>Attend Session</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  )}
                 </div>
               </div>
             ))}

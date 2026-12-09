@@ -118,7 +118,42 @@ export const completedActivities = [
   },
 ];
 
+export const featuredWorkshop = {
+  id: "iot-workshop-dec-2026",
+  title: "5-Day Workshop on Advanced IoT & Its Applications",
+  shortTitle: "5-Day Advanced IoT Workshop",
+  type: "Workshops",
+  badge: "OFFICIAL NOTICE • REGISTRATION OPEN",
+  schedule: "10th – 16th December 2026",
+  duration: "5-Day Intensive Workshop",
+  venue: "RVSCET Jamshedpur • Circuitron IoT Lab",
+  description:
+    "Explore advanced Internet of Things (IoT) architectures, real-world industrial and smart applications, practical hardware demonstrations, and hands-on embedded technical skills.",
+  highlights: [
+    "Advanced IoT Technologies & Sensor Protocols",
+    "Real-World Applications & Cloud Telemetry",
+    "Practical Hardware Demonstrations",
+    "Hands-On Embedded Technical Skills",
+  ],
+  status: "Registration Open",
+  eligibility: "Open to all interested RVSCET students",
+  registrationUrl:
+    "https://docs.google.com/forms/d/e/1FAIpQLScjm3iepPa9KsIAiEZouXGO5VcTGVb7MgKadb9iz9rgRFuEoA/viewform?usp=publish-editor",
+};
+
 export const upcomingActivities = [
+  {
+    id: featuredWorkshop.id,
+    title: featuredWorkshop.title,
+    type: featuredWorkshop.type,
+    badge: "5-Day Workshop • Registration Open",
+    schedule: featuredWorkshop.schedule,
+    venue: featuredWorkshop.venue,
+    description: featuredWorkshop.description,
+    status: featuredWorkshop.status,
+    eligibility: featuredWorkshop.eligibility,
+    registrationUrl: featuredWorkshop.registrationUrl,
+  },
   {
     id: "up-01",
     title: "Weekly Hardware Lab & Prototyping Clinic",

@@ -189,15 +189,72 @@
 
 /* Radiant Text Gradients */
 .text-gradient-cyan {
-  background: linear-gradient(135deg, #FFFFFF 0%, #12B5E2 60%, #60A5FA 100%);
+  background: linear-gradient(135deg, #FFFFFF 0%, #00D4FF 55%, #60A5FA 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.text-gradient-white {
-  background: linear-gradient(180deg, #FFFFFF 0%, #D1D5DB 100%);
+.text-gradient-electric {
+  background: linear-gradient(120deg, #FFFFFF 0%, #7CE8FF 38%, #00D4FF 68%, #818CF8 100%);
+  background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  animation: textShimmer 8s ease infinite;
+}
+
+.text-gradient-white {
+  background: linear-gradient(180deg, #FFFFFF 0%, #CBD5E1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Hide scrollbars cleanly for horizontal pill rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Kinetic Marquee Ribbon */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes textShimmer {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle HUD Scanlines */
+.bg-scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(0, 212, 255, 0.03) 0px,
+    rgba(0, 212, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 4px
+  );
 }
 
 /* Tactile Modern Buttons */

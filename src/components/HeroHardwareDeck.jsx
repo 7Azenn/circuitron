@@ -192,24 +192,38 @@ export default function HeroHardwareDeck() {
       </div>
 
       {/* Prototype Selector Pills */}
-      <div className="p-3 sm:p-4 bg-[#050c18]/90 border-b border-white/[0.08] flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <div className="p-2.5 sm:p-3.5 bg-[#050c18]/90 border-b border-white/[0.08] flex items-center gap-2 overflow-x-auto no-scrollbar">
         {PROTOTYPES.map((proto, idx) => {
           const isSelected = activeIdx === idx;
           return (
             <button
               key={proto.id}
+              type="button"
               onClick={() => {
                 setActiveIdx(idx);
                 setActiveSubsystem("silicon");
               }}
-              className={`px-4 py-2 rounded-xl text-xs font-mono transition-all duration-200 whitespace-nowrap flex items-center gap-2 ${
+              className={`relative px-3.5 sm:px-4 py-2 rounded-xl text-xs font-mono transition-colors duration-200 whitespace-nowrap flex items-center gap-2 ${
                 isSelected
-                  ? "bg-cyan text-[#040e1a] font-bold shadow-[0_0_15px_rgba(0,212,255,0.5)] border border-cyan"
+                  ? "text-[#030914] font-bold"
                   : "bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 text-steel-light hover:text-white"
               }`}
             >
-              <span className={`w-2 h-2 rounded-full ${isSelected ? "bg-[#040e1a]" : "bg-cyan"}`}></span>
-              <span>{proto.code}: {proto.title}</span>
+              {isSelected && (
+                <motion.span
+                  layoutId="holodeckActivePill"
+                  transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                  className="absolute inset-0 rounded-xl bg-[#00d4ff] shadow-[0_0_18px_rgba(0,212,255,0.55)]"
+                />
+              )}
+              <span
+                className={`relative z-10 w-2 h-2 rounded-full ${
+                  isSelected ? "bg-[#030914]" : "bg-[#00d4ff]"
+                }`}
+              />
+              <span className="relative z-10">
+                {proto.code}: {proto.title}
+              </span>
             </button>
           );
         })}
@@ -227,16 +241,21 @@ export default function HeroHardwareDeck() {
       </div>
 
       {/* Main Display Canvas & Showcase Body */}
-      <div className="p-4 sm:p-6 space-y-5">
-        
+      <div className="p-3.5 sm:p-6 space-y-4 sm:space-y-5">
         {/* Machine Photo Showcase Stage (Full Image Cleanly Visible with Ambient Cyber Glow) */}
-        <div className="relative h-[320px] xs:h-[380px] sm:h-[460px] md:h-[500px] rounded-2xl overflow-hidden border border-white/10 bg-[#030713] shadow-2xl group flex items-center justify-center p-3 sm:p-5">
+        <div className="relative h-[300px] xs:h-[340px] sm:h-[440px] md:h-[480px] rounded-2xl overflow-hidden border border-white/10 bg-[#030713] shadow-2xl group flex items-center justify-center p-3 sm:p-5">
+          {/* Subtle HUD Corner Brackets framing the viewport edges */}
+          <div className="pointer-events-none absolute top-2.5 left-2.5 w-4 h-4 border-t-2 border-l-2 border-[#00d4ff]/50 rounded-tl z-20" />
+          <div className="pointer-events-none absolute top-2.5 right-2.5 w-4 h-4 border-t-2 border-r-2 border-[#00d4ff]/50 rounded-tr z-20" />
+          <div className="pointer-events-none absolute bottom-2.5 left-2.5 w-4 h-4 border-b-2 border-l-2 border-[#00d4ff]/50 rounded-bl z-20" />
+          <div className="pointer-events-none absolute bottom-2.5 right-2.5 w-4 h-4 border-b-2 border-r-2 border-[#00d4ff]/50 rounded-br z-20" />
+
           <AnimatePresence>
             <motion.div
               key={activeProto.id}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
+              initial={{ opacity: 0, scale: 0.985 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.985 }}
               transition={{ duration: 0.35, ease: "easeInOut" }}
               className="absolute inset-0 flex items-center justify-center p-3 sm:p-5"
             >
