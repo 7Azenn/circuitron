@@ -2,17 +2,16 @@ import React, { useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Calendar, CheckCircle2, Cpu, MapPin, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2, Cpu, MapPin, X } from "lucide-react";
 import { projects } from "../../data/projects";
-import { completedActivities, upcomingActivities } from "../../data/activities";
+import { completedActivities } from "../../data/activities";
 
 export default function ProjectsActivitiesGlimpseSection() {
   const [detailProject, setDetailProject] = useState(null);
   const shouldReduceMotion = useReducedMotion();
 
   const featuredProjects = projects.slice(0, 3);
-  const featuredActivities = completedActivities.slice(0, 3);
-  const clinicHighlight = upcomingActivities[0];
+  const featuredActivities = completedActivities.slice(0, 4);
 
   return (
     <section
@@ -166,19 +165,19 @@ export default function ProjectsActivitiesGlimpseSection() {
                 className="wb-panel p-4 flex flex-col justify-between space-y-3 hover:-translate-y-0.5 transition-transform duration-200"
               >
                 <div className="space-y-2.5">
-                  <div className="h-36 rounded-xl bg-wb-bench border border-wb-line flex items-center justify-center p-2 overflow-hidden">
+                  <div className="h-36 rounded-xl bg-wb-bench border border-wb-line overflow-hidden">
                     <img
                       src={act.image}
                       alt={act.title}
                       loading="lazy"
-                      className="max-h-full max-w-full object-contain rounded-lg"
+                      className="w-full h-full object-cover"
                     />
                   </div>
                   <div className="flex items-center justify-between gap-2 text-[10px] font-key">
-                    <span className="px-2 py-0.5 rounded-full bg-[#E8EFFA] text-[#1048AA] font-semibold truncate">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#E8EFFA] text-[#1048AA] font-semibold whitespace-nowrap truncate">
                       {act.badge}
                     </span>
-                    <span className="text-wb-ink-3 shrink-0">{act.date}</span>
+                    <span className="text-wb-ink-3 whitespace-nowrap shrink-0">{act.date}</span>
                   </div>
                   <h3 className="font-brand font-bold text-sm sm:text-base text-[#1048AA] tracking-[-0.025em]">
                     {act.title}
@@ -187,55 +186,20 @@ export default function ProjectsActivitiesGlimpseSection() {
                     {act.description}
                   </p>
                 </div>
-                <div className="pt-2 border-t border-wb-line font-key text-[10px] text-wb-ink-3 flex items-center gap-1.5">
-                  <MapPin className="w-3 h-3 text-wb-orange shrink-0" />
-                  <span className="truncate">{act.venue}</span>
-                </div>
-              </motion.div>
-            ))}
-
-            {clinicHighlight && (
-              <motion.div
-                initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.4, delay: shouldReduceMotion ? 0 : 0.15, ease: [0.16, 1, 0.3, 1] }}
-                className="wb-panel p-4 sm:p-5 flex flex-col justify-between space-y-3 bg-[#F6F9FB]"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2 font-key text-[10px]">
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#E8EFFA] text-wb-orange font-semibold">
-                      {clinicHighlight.badge}
-                    </span>
-                    <span className="text-wb-ink-3">{clinicHighlight.status}</span>
+                <div className="pt-2.5 border-t border-wb-line font-key text-[10px] text-wb-ink-3 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <MapPin className="w-3 h-3 text-wb-orange shrink-0" />
+                    <span className="truncate">{act.venue}</span>
                   </div>
-                  <h3 className="font-brand font-bold text-base sm:text-lg text-[#1048AA] tracking-[-0.03em]">
-                    {clinicHighlight.title}
-                  </h3>
-                  <div className="space-y-1 font-key text-xs text-wb-ink">
-                    <div className="flex items-center gap-2">
-                      <Calendar className="w-3.5 h-3.5 text-wb-orange shrink-0" />
-                      <span>{clinicHighlight.schedule}</span>
-                    </div>
-                    <div className="text-[11px] text-wb-ink-3">{clinicHighlight.venue}</div>
-                  </div>
-                  <p className="text-xs text-wb-ink-2 leading-relaxed line-clamp-3">
-                    {clinicHighlight.description}
-                  </p>
-                </div>
-                <div className="pt-2.5 border-t border-wb-line flex items-center justify-between gap-2">
-                  <span className="font-key text-[10.5px] text-wb-green font-semibold truncate">
-                    {clinicHighlight.eligibility}
-                  </span>
                   <Link
                     to="/activities"
-                    className="font-key text-[11px] text-[#1048AA] font-semibold hover:underline shrink-0"
+                    className="text-[#1048AA] font-semibold hover:underline whitespace-nowrap shrink-0"
                   >
                     More →
                   </Link>
                 </div>
               </motion.div>
-            )}
+            ))}
           </div>
         </div>
       </div>

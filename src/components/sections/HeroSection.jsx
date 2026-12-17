@@ -33,11 +33,8 @@ export default function HeroSection() {
                 onClick={() => scrollToId("iot-workshop-notice")}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#1048AA]/30 hover:border-[#1048AA] text-[11px] font-key font-semibold text-[#1048AA] transition-colors cursor-pointer shadow-wb-sm"
               >
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#22A653] opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#22A653]" />
-                </span>
-                <span>LIVE: 5-Day IoT Workshop (10–16 Dec)</span>
+                <span className="h-2 w-2 rounded-full bg-[#1048AA]" />
+                <span>Completed · 5-Day IoT Workshop (10–16 Dec)</span>
                 <ArrowUpRight className="w-3 h-3" />
               </button>
             </motion.div>

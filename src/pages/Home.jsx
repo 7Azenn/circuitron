@@ -37,7 +37,7 @@ export default function Home() {
       {/* HERO — FULL-BLEED 3D WORKBENCH */}
       <HeroSection />
 
-      {/* LIVE ONGOING WORKSHOP NOTICE */}
+      {/* COMPLETED 5-DAY WORKSHOP RECAP */}
       <WorkshopNoticeBanner />
 
       {/* 01. ABOUT CIRCUITRON */}

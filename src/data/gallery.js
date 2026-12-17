@@ -9,6 +9,17 @@ export const galleryCategories = [
 
 export const galleryItems = [
   {
+    id: 0,
+    title: "5-Day Advanced IoT Workshop — Hands-On Session",
+    category: "Workshops",
+    src: "/assets/gallery/iot-workshop-dec-2026-hands-on.jpg",
+    alt: "Students wiring an Arduino sensor breadboard circuit during the 5-Day Workshop on Advanced IoT & Its Applications",
+    date: "10th – 16th December 2026",
+    location: "Circuitron IoT Lab, RVSCET",
+    description:
+      "Participants wiring sensor modules, breadboards, and microcontroller hardware during the completed 5-Day Workshop on Advanced IoT & Its Applications.",
+  },
+  {
     id: 1,
     title: "All-Terrain Robo-Race Arena",
     category: "Competitions",

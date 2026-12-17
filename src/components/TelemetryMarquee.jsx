@@ -2,7 +2,7 @@ import React from "react";
 import { Cpu, Radio, Zap, Bot, ShieldCheck, Activity, Sparkles } from "lucide-react";
 
 const TELEMETRY_ITEMS = [
-  { icon: Sparkles, label: "5-DAY ADVANCED IoT WORKSHOP", tag: "10–16 DEC 2026", accent: "text-emerald-400" },
+  { icon: Sparkles, label: "5-DAY ADVANCED IoT WORKSHOP", tag: "COMPLETED · 10–16 DEC 2026", accent: "text-emerald-400" },
   { icon: Bot, label: "AUTONOMOUS AGRO-ROVER", tag: "SOLAR ROVER", accent: "text-[#00d4ff]" },
   { icon: Cpu, label: "STM32F4 ARM CORTEX-M4", tag: "84 MHz", accent: "text-white" },
   { icon: Radio, label: "LORA 433MHZ TELEMETRY MESH", tag: "10KM LOS", accent: "text-[#00d4ff]" },

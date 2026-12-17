@@ -10,6 +10,24 @@ export const activityCategories = [
 
 export const completedActivities = [
   {
+    id: "act-00",
+    title: "5-Day Workshop on Advanced IoT & Its Applications",
+    type: "Hands-on Workshops",
+    badge: "Completed",
+    date: "10–16 Dec 2026",
+    venue: "RVSCET Jamshedpur • Circuitron IoT Lab",
+    description:
+      "Successfully concluded 5-day intensive training covering advanced IoT architectures, sensor interfacing, breadboard circuit wiring, and connected embedded hardware builds with RVSCET students.",
+    highlights: [
+      "Hands-on Arduino & ESP32 sensor breadboard prototyping",
+      "Real-time IoT data transmission & hardware debugging sessions",
+      "Completed with working student team demonstrations",
+    ],
+    image: "/assets/gallery/iot-workshop-dec-2026-hands-on.jpg",
+    participants: "RVSCET Engineering Students",
+    outcomes: "Completed hands-on IoT circuit assembly and embedded programming",
+  },
+  {
     id: "act-01",
     title: "Microcontroller Bring-Up & Embedded C Workshop",
     type: "Hands-on Workshops",
@@ -124,34 +142,24 @@ export const featuredWorkshop = {
   title: "5-Day Workshop on Advanced IoT & Its Applications",
   shortTitle: "5-Day Advanced IoT Workshop",
   type: "Hands-on Workshops",
-  badge: "ONGOING NOW · 10–16 DEC 2026",
+  badge: "COMPLETED · 10–16 DEC 2026",
   schedule: "10th – 16th December 2026",
   duration: "5-Day Intensive Workshop",
   venue: "RVSCET Jamshedpur • Circuitron IoT Lab",
+  image: "/assets/gallery/iot-workshop-dec-2026-hands-on.jpg",
   description:
-    "Explore advanced Internet of Things (IoT) architectures, real-world industrial and smart applications, practical hardware demonstrations, and hands-on embedded technical skills.",
+    "Successfully completed 5-day intensive workshop exploring advanced Internet of Things (IoT) architectures, real-world industrial and smart applications, practical hardware demonstrations, and hands-on embedded technical skills.",
   highlights: [
     "Advanced IoT Technologies & Sensor Protocols",
     "Real-World Applications & Connected Systems",
     "Practical Hardware Demonstrations",
     "Hands-On Technical & Embedded Skills",
   ],
-  status: "Ongoing Now (10–16 Dec)",
+  status: "Completed (10–16 Dec)",
   eligibility: "Open to all interested RVSCET students",
 };
 
 export const upcomingActivities = [
-  {
-    id: featuredWorkshop.id,
-    title: featuredWorkshop.title,
-    type: featuredWorkshop.type,
-    badge: "Ongoing Workshop · 10–16 Dec",
-    schedule: featuredWorkshop.schedule,
-    venue: featuredWorkshop.venue,
-    description: featuredWorkshop.description,
-    status: featuredWorkshop.status,
-    eligibility: featuredWorkshop.eligibility,
-  },
   {
     id: "up-01",
     title: "Weekly Hardware Lab & Prototyping Clinic",
