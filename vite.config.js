@@ -8,12 +8,21 @@ export default defineConfig({
     host: true,
   },
   preview: {
-    port: 3000,
+    port: 4173,
     host: true,
   },
   build: {
     target: 'es2020',
     cssCodeSplit: true,
     assetsInlineLimit: 4096,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+          'vendor-motion': ['framer-motion'],
+          'vendor-three': ['three'],
+        },
+      },
+    },
   },
 });

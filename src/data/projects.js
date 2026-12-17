@@ -1,7 +1,17 @@
+export const projectCategories = [
+  "All",
+  "Robotics",
+  "IoT",
+  "Embedded Systems",
+  "Electronics",
+  "Automation",
+];
+
 export const projects = [
   {
     id: "smart-agro-rover",
     title: "Autonomous IoT Smart Agro-Rover",
+    category: "IoT",
     domain: "Internet of Things",
     domainId: "iot",
     status: "Validated Prototype",
@@ -29,6 +39,7 @@ export const projects = [
   {
     id: "industrial-conveyor-automation",
     title: "Industrial Conveyor Sorting & Inspection System",
+    category: "Automation",
     domain: "Embedded Systems",
     domainId: "embedded-systems",
     status: "Field Demonstrated",
@@ -56,6 +67,7 @@ export const projects = [
   {
     id: "smart-helmet-safety",
     title: "Smart Helmet IoT Safety & Emergency Dispatch",
+    category: "IoT",
     domain: "Research & Innovation",
     domainId: "research-innovation",
     status: "Awarded Prototype",
@@ -83,6 +95,7 @@ export const projects = [
   {
     id: "all-terrain-robo-racer",
     title: "High-Torque All-Terrain Competition Rover",
+    category: "Robotics",
     domain: "Robotics & Automation",
     domainId: "robotics-automation",
     status: "Championship Runner-Up",
@@ -109,6 +122,7 @@ export const projects = [
   {
     id: "eco-clean-energy-model",
     title: "Eco Power Plant & Hybrid Clean-Energy Testbed",
+    category: "Electronics",
     domain: "Electronics & Circuit Design",
     domainId: "electronics-design",
     status: "Exhibition Highlight",
@@ -136,6 +150,7 @@ export const projects = [
   {
     id: "smart-traffic-density",
     title: "Adaptive Traffic Density Controller",
+    category: "Embedded Systems",
     domain: "Embedded Systems",
     domainId: "embedded-systems",
     status: "Awarded Prototype",
@@ -162,6 +177,7 @@ export const projects = [
   {
     id: "combat-bot-wreck",
     title: "Combat Robot 'Wreck-01' Armor & Weapon Chassis",
+    category: "Robotics",
     domain: "Robotics & Automation",
     domainId: "robotics-automation",
     status: "Arena Tested",

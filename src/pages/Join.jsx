@@ -62,7 +62,7 @@ export default function Join() {
   ];
 
   return (
-    <div className="bg-transparent text-offwhite min-h-screen relative z-10">
+    <div className="bg-wb-canvas text-wb-ink min-h-screen">
       <PageHeader
         code="// 07-JOIN"
         tagline="MEMBERSHIP &amp; COMMUNITY INTAKE"
@@ -72,28 +72,28 @@ export default function Join() {
       />
 
       {/* 3 Step Pathway */}
-      <section className="py-16 sm:py-24 border-b border-white/[0.08]">
+      <section className="py-16 sm:py-24 border-b border-wb-line">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           
           <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="font-mono text-xs text-cyan uppercase tracking-wider block font-semibold">
+            <span className="font-key text-xs text-wb-orange uppercase tracking-wider block font-semibold">
               HOW TO GET INVOLVED
             </span>
-            <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white">
+            <h2 className="text-3xl sm:text-4xl font-brand font-extrabold text-[#1048AA]">
               The Three-Step Intake Pathway
             </h2>
-            <p className="text-steel-light text-sm sm:text-base font-light">
+            <p className="text-wb-ink-2 text-sm sm:text-base font-light">
               A transparent, straightforward onboarding journey for RVSCET students.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="p-7 rounded-2xl glass-card-interactive space-y-4 relative shadow-xl">
-              <span className="font-mono text-4xl font-extrabold text-cyan">01</span>
-              <h3 className="font-display font-bold text-xl text-white">
+            <div className="p-7 rounded-2xl wb-panel space-y-4 relative shadow-xl">
+              <span className="font-key text-4xl font-extrabold text-wb-orange">01</span>
+              <h3 className="font-brand font-bold text-xl text-[#1048AA]">
                 Submit Your Profile
               </h3>
-              <p className="text-xs sm:text-sm text-steel-light leading-relaxed font-light">
+              <p className="text-xs sm:text-sm text-wb-ink-2 leading-relaxed font-light">
                 Fill out the official student registration form with your department, academic year, and technical areas of curiosity.
               </p>
               <div className="pt-2">
@@ -101,7 +101,7 @@ export default function Join() {
                   href={clubInfo.membership.formUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-xs text-cyan hover:underline flex items-center gap-1 font-semibold"
+                  className="font-key text-xs text-wb-orange hover:underline flex items-center gap-1 font-semibold"
                 >
                   <span>Open Intake Form</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -109,28 +109,28 @@ export default function Join() {
               </div>
             </div>
 
-            <div className="p-7 rounded-2xl glass-card-interactive space-y-4 relative shadow-xl">
-              <span className="font-mono text-4xl font-extrabold text-cyan">02</span>
-              <h3 className="font-display font-bold text-xl text-white">
+            <div className="p-7 rounded-2xl wb-panel space-y-4 relative shadow-xl">
+              <span className="font-key text-4xl font-extrabold text-wb-orange">02</span>
+              <h3 className="font-brand font-bold text-xl text-[#1048AA]">
                 Attend Saturday Lab Clinic
               </h3>
-              <p className="text-xs sm:text-sm text-steel-light leading-relaxed font-light">
+              <p className="text-xs sm:text-sm text-wb-ink-2 leading-relaxed font-light">
                 Visit the Circuitron Lab in the ECE Department during weekend open hours. Meet current team leads, inspect ongoing prototypes, and learn safety standards.
               </p>
-              <div className="pt-2 text-xs font-mono text-cyan font-medium">
+              <div className="pt-2 text-xs font-key text-wb-orange font-medium">
                 Every Saturday • 2:00 PM – 5:00 PM
               </div>
             </div>
 
-            <div className="p-7 rounded-2xl glass-card-interactive space-y-4 relative shadow-xl">
-              <span className="font-mono text-4xl font-extrabold text-cyan">03</span>
-              <h3 className="font-display font-bold text-xl text-white">
+            <div className="p-7 rounded-2xl wb-panel space-y-4 relative shadow-xl">
+              <span className="font-key text-4xl font-extrabold text-wb-orange">03</span>
+              <h3 className="font-brand font-bold text-xl text-[#1048AA]">
                 Join a Project Sprint
               </h3>
-              <p className="text-xs sm:text-sm text-steel-light leading-relaxed font-light">
+              <p className="text-xs sm:text-sm text-wb-ink-2 leading-relaxed font-light">
                 Pick an engineering domain track—Embedded Systems, IoT, PCB Design, Robotics, or R&amp;D—and collaborate on a real physical build with peer engineers.
               </p>
-              <div className="pt-2 text-xs font-mono text-steel-light">
+              <div className="pt-2 text-xs font-key text-wb-ink-2">
                 Receive lab hardware kit &amp; mentor
               </div>
             </div>
@@ -140,43 +140,43 @@ export default function Join() {
       </section>
 
       {/* Main Intake Hub: Official Form & Direct Email Dispatch */}
-      <section className="py-16 sm:py-24 border-b border-white/[0.08]">
+      <section className="py-16 sm:py-24 border-b border-wb-line">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             
             {/* Left Column: Direct Links & Criteria (5 cols) */}
             <div className="lg:col-span-5 space-y-6">
               <div className="space-y-2">
-                <span className="font-mono text-xs text-cyan uppercase tracking-wider block font-semibold">
+                <span className="font-key text-xs text-wb-orange uppercase tracking-wider block font-semibold">
                   PRIMARY APPLICATION
                 </span>
-                <h3 className="text-2xl sm:text-3xl font-display font-extrabold text-white">
+                <h3 className="text-2xl sm:text-3xl font-brand font-extrabold text-[#1048AA]">
                   Official Registration
                 </h3>
-                <p className="text-xs sm:text-sm text-steel-light leading-relaxed font-light">
+                <p className="text-xs sm:text-sm text-wb-ink-2 leading-relaxed font-light">
                   The primary recruitment and membership record for Circuitron is managed through our verified intake registry.
                 </p>
               </div>
 
-              <div className="p-6 sm:p-7 rounded-2xl glass-card-interactive space-y-4 shadow-xl">
-                <div className="flex items-center justify-between text-xs font-mono text-steel-light">
+              <div className="p-6 sm:p-7 rounded-2xl wb-panel space-y-4 shadow-xl">
+                <div className="flex items-center justify-between text-xs font-key text-wb-ink-2">
                   <span>STATUS</span>
-                  <span className="text-cyan font-bold flex items-center gap-1.5">
+                  <span className="text-wb-orange font-bold flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-cyan animate-pulse"></span>
                     ACCEPTING APPLICANTS
                   </span>
                 </div>
-                <h4 className="font-display font-bold text-xl text-white">
+                <h4 className="font-brand font-bold text-xl text-[#1048AA]">
                   Official Club Intake Form
                 </h4>
-                <p className="text-xs text-steel-light leading-relaxed font-light">
+                <p className="text-xs text-wb-ink-2 leading-relaxed font-light">
                   Use your Google or institutional account to complete the standard student registration form.
                 </p>
                 <a
                   href={clubInfo.membership.formUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-glow-cyan w-full py-3 text-center justify-center font-display"
+                  className="wb-btn wb-btn-primary w-full py-3 text-center justify-center font-brand"
                 >
                   <span>Open Official Registration Form</span>
                   <ArrowUpRight className="w-4 h-4" />
@@ -185,7 +185,7 @@ export default function Join() {
 
               {/* Verified Contact Details */}
               <div className="space-y-3 pt-2">
-                <span className="font-mono text-xs text-steel-light uppercase tracking-wider block font-medium">
+                <span className="font-key text-xs text-wb-ink-2 uppercase tracking-wider block font-medium">
                   DIRECT CONTACT DESKS:
                 </span>
                 
@@ -193,10 +193,10 @@ export default function Join() {
                   href={clubInfo.contact.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-3.5 rounded-xl glass-card-interactive flex items-center justify-between transition-colors text-xs font-mono text-steel-light hover:text-cyan"
+                  className="p-3.5 rounded-xl wb-panel flex items-center justify-between transition-colors text-xs font-key text-wb-ink-2 hover:text-wb-orange"
                 >
                   <span className="flex items-center gap-2.5">
-                    <MessageSquare className="w-4 h-4 text-cyan" />
+                    <MessageSquare className="w-4 h-4 text-wb-orange" />
                     <span>WhatsApp Helpdesk ({clubInfo.contact.phones[0].display})</span>
                   </span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -204,17 +204,17 @@ export default function Join() {
 
                 <a
                   href={`mailto:${clubInfo.contact.email}`}
-                  className="p-3.5 rounded-xl glass-card-interactive flex items-center justify-between transition-colors text-xs font-mono text-steel-light hover:text-cyan"
+                  className="p-3.5 rounded-xl wb-panel flex items-center justify-between transition-colors text-xs font-key text-wb-ink-2 hover:text-wb-orange"
                 >
                   <span className="flex items-center gap-2.5">
-                    <Mail className="w-4 h-4 text-cyan" />
+                    <Mail className="w-4 h-4 text-wb-orange" />
                     <span>{clubInfo.contact.email}</span>
                   </span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
 
-                <div className="p-3.5 rounded-xl glass-card flex items-start gap-2.5 text-xs font-mono text-steel-light">
-                  <MapPin className="w-4 h-4 text-cyan shrink-0 mt-0.5" />
+                <div className="p-3.5 rounded-xl wb-panel flex items-start gap-2.5 text-xs font-key text-wb-ink-2">
+                  <MapPin className="w-4 h-4 text-wb-orange shrink-0 mt-0.5" />
                   <span>
                     Dept. of ECE &amp; EEE, RVSCET Campus, Edalbera, Jamshedpur - 831001
                   </span>
@@ -225,15 +225,15 @@ export default function Join() {
 
             {/* Right Column: Direct Inquiry Message Form (7 cols) */}
             <div className="lg:col-span-7">
-              <div className="p-6 sm:p-8 rounded-2xl glass-card space-y-6 shadow-xl border-white/10">
+              <div className="p-6 sm:p-8 rounded-2xl wb-panel space-y-6 shadow-xl border-wb-line">
                 <div>
-                  <span className="font-mono text-xs text-cyan uppercase tracking-wider block font-semibold">
+                  <span className="font-key text-xs text-wb-orange uppercase tracking-wider block font-semibold">
                     CONTACT THE LAB LEADS
                   </span>
-                  <h3 className="text-xl sm:text-2xl font-display font-extrabold text-white mt-1">
+                  <h3 className="text-xl sm:text-2xl font-brand font-extrabold text-[#1048AA] mt-1">
                     Send an Inquiry or Project Idea
                   </h3>
-                  <p className="text-xs text-steel-light mt-1 font-light">
+                  <p className="text-xs text-wb-ink-2 mt-1 font-light">
                     Have a specific question about hardware tracks, lab hours, or a project concept? Send a message directly to the executive committee.
                   </p>
                 </div>
@@ -241,7 +241,7 @@ export default function Join() {
                 <form onSubmit={handleSubmitInquiry} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="font-mono text-xs text-steel-light block">
+                      <label className="font-key text-xs text-wb-ink-2 block">
                         Full Name *
                       </label>
                       <input
@@ -250,12 +250,12 @@ export default function Join() {
                         placeholder="e.g. Rahul Sharma"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan/60 p-3 text-xs font-mono text-white placeholder:text-steel-light/60 focus:outline-none transition-colors"
+                        className="w-full rounded-xl bg-wb-bench border border-wb-line focus:border-wb-orange/40 p-3 text-xs font-key text-wb-ink placeholder:text-wb-ink-2/60 focus:outline-none transition-colors"
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="font-mono text-xs text-steel-light block">
+                      <label className="font-key text-xs text-wb-ink-2 block">
                         Email Address *
                       </label>
                       <input
@@ -264,14 +264,14 @@ export default function Join() {
                         placeholder="name@gmail.com"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan/60 p-3 text-xs font-mono text-white placeholder:text-steel-light/60 focus:outline-none transition-colors"
+                        className="w-full rounded-xl bg-wb-bench border border-wb-line focus:border-wb-orange/40 p-3 text-xs font-key text-wb-ink placeholder:text-wb-ink-2/60 focus:outline-none transition-colors"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="font-mono text-xs text-steel-light block">
+                      <label className="font-key text-xs text-wb-ink-2 block">
                         Department / Branch *
                       </label>
                       <input
@@ -280,12 +280,12 @@ export default function Join() {
                         placeholder="e.g. ECE / EEE / CSE / ME"
                         value={formData.branch}
                         onChange={(e) => setFormData({ ...formData, branch: e.target.value })}
-                        className="w-full rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan/60 p-3 text-xs font-mono text-white placeholder:text-steel-light/60 focus:outline-none transition-colors"
+                        className="w-full rounded-xl bg-wb-bench border border-wb-line focus:border-wb-orange/40 p-3 text-xs font-key text-wb-ink placeholder:text-wb-ink-2/60 focus:outline-none transition-colors"
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="font-mono text-xs text-steel-light block">
+                      <label className="font-key text-xs text-wb-ink-2 block">
                         Academic Year *
                       </label>
                       <input
@@ -294,19 +294,19 @@ export default function Join() {
                         placeholder="e.g. 1st Year / 2nd Year"
                         value={formData.year}
                         onChange={(e) => setFormData({ ...formData, year: e.target.value })}
-                        className="w-full rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan/60 p-3 text-xs font-mono text-white placeholder:text-steel-light/60 focus:outline-none transition-colors"
+                        className="w-full rounded-xl bg-wb-bench border border-wb-line focus:border-wb-orange/40 p-3 text-xs font-key text-wb-ink placeholder:text-wb-ink-2/60 focus:outline-none transition-colors"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="font-mono text-xs text-steel-light block">
+                    <label className="font-key text-xs text-wb-ink-2 block">
                       Primary Domain of Interest
                     </label>
                     <select
                       value={formData.domainInterest}
                       onChange={(e) => setFormData({ ...formData, domainInterest: e.target.value })}
-                      className="w-full rounded-xl bg-[#09152a] border border-white/10 focus:border-cyan/60 p-3 text-xs font-mono text-white focus:outline-none"
+                      className="w-full rounded-xl bg-[#09152a] border border-wb-line focus:border-wb-orange/40 p-3 text-xs font-key text-wb-ink focus:outline-none"
                     >
                       <option value="Embedded Systems">Embedded Systems (ARM, STM32, Firmware)</option>
                       <option value="Internet of Things">Internet of Things (Sensors, MQTT, Telemetry)</option>
@@ -317,7 +317,7 @@ export default function Join() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="font-mono text-xs text-steel-light block">
+                    <label className="font-key text-xs text-wb-ink-2 block">
                       Message / Project Idea / Question *
                     </label>
                     <textarea
@@ -326,19 +326,19 @@ export default function Join() {
                       placeholder="Tell us what you want to learn, an idea you want to build, or any questions about the club..."
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan/60 p-3 text-xs font-mono text-white placeholder:text-steel-light/60 focus:outline-none transition-colors"
+                      className="w-full rounded-xl bg-wb-bench border border-wb-line focus:border-wb-orange/40 p-3 text-xs font-key text-wb-ink placeholder:text-wb-ink-2/60 focus:outline-none transition-colors"
                     />
                   </div>
 
                   <div className="pt-2">
                     <button
                       type="submit"
-                      className="btn-glow-cyan w-full py-3.5 justify-center text-xs font-mono uppercase tracking-wider"
+                      className="wb-btn wb-btn-primary w-full py-3.5 justify-center text-xs font-key uppercase tracking-wider"
                     >
                       <Send className="w-4 h-4 mr-2" />
                       <span>Dispatch Direct Email Inquiry</span>
                     </button>
-                    <p className="text-[11px] font-mono text-steel-light mt-2 text-center">
+                    <p className="text-[11px] font-key text-wb-ink-2 mt-2 text-center">
                       Opens your configured email client addressed directly to circuitronrvscet@gmail.com with your formatted profile.
                     </p>
                   </div>
@@ -356,10 +356,10 @@ export default function Join() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           
           <div className="text-center space-y-2">
-            <span className="font-mono text-xs text-cyan uppercase tracking-wider block font-semibold">
+            <span className="font-key text-xs text-wb-orange uppercase tracking-wider block font-semibold">
               COMMON INQUIRIES
             </span>
-            <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-white">
+            <h2 className="text-2xl sm:text-3xl font-brand font-extrabold text-[#1048AA]">
               Frequently Asked Questions
             </h2>
           </div>
@@ -370,23 +370,23 @@ export default function Join() {
               return (
                 <div
                   key={index}
-                  className="rounded-2xl glass-card border-white/10 overflow-hidden transition-colors"
+                  className="rounded-2xl wb-panel border-wb-line overflow-hidden transition-colors"
                 >
                   <button
                     type="button"
                     onClick={() => setExpandedFaq(isOpen ? null : index)}
                     className="w-full p-5 text-left flex items-center justify-between gap-4 focus:outline-none"
                   >
-                    <span className="font-display font-semibold text-sm sm:text-base text-white">
+                    <span className="font-brand font-semibold text-sm sm:text-base text-wb-ink">
                       {faq.q}
                     </span>
-                    <span className="p-1 text-cyan">
+                    <span className="p-1 text-wb-orange">
                       {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                     </span>
                   </button>
 
                   {isOpen && (
-                    <div className="px-5 pb-5 text-xs sm:text-sm text-steel-light leading-relaxed border-t border-white/[0.06] pt-3 font-light">
+                    <div className="px-5 pb-5 text-xs sm:text-sm text-wb-ink-2 leading-relaxed border-t border-wb-line pt-3 font-light">
                       {faq.a}
                     </div>
                   )}

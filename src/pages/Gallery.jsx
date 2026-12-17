@@ -32,7 +32,7 @@ export default function Gallery() {
   };
 
   return (
-    <div className="bg-transparent text-offwhite min-h-screen relative z-10">
+    <div className="bg-wb-canvas text-wb-ink min-h-screen">
       <PageHeader
         code="// 05-GALLERY"
         tagline="HISTORICAL &amp; TECHNICAL ARCHIVE"
@@ -42,12 +42,12 @@ export default function Gallery() {
       />
 
       {/* Filter Bar */}
-      <section className="border-b border-white/[0.08] bg-[#050816]/70 backdrop-blur-xl py-5 sticky top-16 sm:top-20 z-20">
+      <section className="border-b border-wb-line bg-white/95 backdrop-blur-xl py-5 sticky top-16 sm:top-20 z-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             
             <div className="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 no-scrollbar">
-              <span className="text-xs font-mono text-cyan uppercase tracking-wider shrink-0 mr-2 hidden md:inline-flex items-center gap-1.5 font-semibold">
+              <span className="text-xs font-key text-wb-orange uppercase tracking-wider shrink-0 mr-2 hidden md:inline-flex items-center gap-1.5 font-semibold">
                 <span className="w-1.5 h-1.5 rounded-full bg-cyan animate-pulse"></span>
                 CATEGORY:
               </span>
@@ -55,10 +55,10 @@ export default function Gallery() {
                 <button
                   key={cat}
                   onClick={() => setActiveCategory(cat)}
-                  className={`px-3.5 py-1.5 text-xs font-mono rounded-full border transition-all whitespace-nowrap shadow-sm ${
+                  className={`px-3.5 py-1.5 text-xs font-key rounded-full border transition-all whitespace-nowrap shadow-sm ${
                     activeCategory === cat
-                      ? "bg-gradient-to-r from-cyan to-circuitron text-white border-cyan font-bold shadow-[0_0_15px_rgba(18,181,226,0.4)]"
-                      : "bg-white/[0.04] hover:bg-white/[0.08] border-white/10 text-steel-light hover:text-white"
+                      ? "bg-wb-orange text-white border-wb-orange font-bold "
+                      : "bg-wb-bench hover:bg-wb-bench border-wb-line text-wb-ink-2 hover:text-wb-ink"
                   }`}
                 >
                   {cat}
@@ -66,7 +66,7 @@ export default function Gallery() {
               ))}
             </div>
 
-            <div className="text-xs font-mono text-steel-light shrink-0 flex items-center gap-2">
+            <div className="text-xs font-key text-wb-ink-2 shrink-0 flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-cyan"></span>
               <span>SHOWING {filteredItems.length} PHOTOGRAPHS</span>
             </div>
@@ -84,10 +84,10 @@ export default function Gallery() {
               <div
                 key={item.id}
                 onClick={() => handleOpenLightbox(item, index)}
-                className="group cursor-pointer rounded-2xl glass-card-interactive flex flex-col overflow-hidden shadow-xl"
+                className="group cursor-pointer rounded-2xl wb-panel flex flex-col overflow-hidden shadow-xl"
               >
                 {/* Photo Frame (Full Image Cleanly Visible) */}
-                <div className="relative h-60 sm:h-72 bg-[#030713] overflow-hidden flex items-center justify-center p-2.5">
+                <div className="relative h-60 sm:h-72 bg-wb-bench overflow-hidden flex items-center justify-center p-2.5">
                   <img
                     src={item.src}
                     alt=""
@@ -102,11 +102,11 @@ export default function Gallery() {
                   />
 
                   {/* Category Pill */}
-                  <span className="absolute top-3 left-3 z-20 px-3 py-1 rounded-full text-[10px] font-mono bg-[#050816]/90 backdrop-blur-md border border-cyan/40 text-cyan font-semibold shadow-sm">
+                  <span className="absolute top-3 left-3 z-20 px-3 py-1 rounded-full text-[10px] font-key bg-white/95 backdrop-blur-md border border-wb-orange/40 text-wb-orange font-semibold shadow-sm">
                     {item.category}
                   </span>
 
-                  <span className="absolute bottom-3 right-3 z-20 p-2 rounded-xl bg-[#050816]/90 backdrop-blur-md border border-white/10 text-steel-light group-hover:text-cyan group-hover:border-cyan/40 transition-all shadow-md">
+                  <span className="absolute bottom-3 right-3 z-20 p-2 rounded-xl bg-white/95 backdrop-blur-md border border-wb-line text-wb-ink-2 group-hover:text-wb-orange group-hover:border-wb-orange/40 transition-all shadow-md">
                     <ArrowUpRight className="w-4 h-4" />
                   </span>
                 </div>
@@ -114,18 +114,18 @@ export default function Gallery() {
                 {/* Caption Details */}
                 <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
                   <div className="space-y-1.5">
-                    <h3 className="font-display font-bold text-lg text-white group-hover:text-cyan transition-colors">
+                    <h3 className="font-brand font-bold text-lg text-[#1048AA] group-hover:text-wb-orange transition-colors">
                       {item.title}
                     </h3>
 
-                    <p className="text-xs text-steel-light leading-relaxed line-clamp-2 font-light">
+                    <p className="text-xs text-wb-ink-2 leading-relaxed line-clamp-2 font-light">
                       {item.description}
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between pt-3 border-t border-white/[0.08] text-[11px] font-mono text-steel-light">
+                  <div className="flex items-center justify-between pt-3 border-t border-wb-line text-[11px] font-key text-wb-ink-2">
                     <span>{item.date}</span>
-                    <span className="text-cyan font-medium">{item.location}</span>
+                    <span className="text-wb-orange font-medium">{item.location}</span>
                   </div>
                 </div>
 

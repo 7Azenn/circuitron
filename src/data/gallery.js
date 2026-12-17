@@ -122,8 +122,8 @@ export const galleryItems = [
     id: 11,
     title: "Championship Trophy Felicitation",
     category: "Ceremony",
-    src: "/assets/gallery/techxpo-championship-trophy.webp",
-    alt: "Grand championship trophy presented to student winners",
+    src: "/assets/gallery/IMG-20251024-WA0001.webp",
+    alt: "Faculty members and club leads at the annual engineering showcase",
     date: "October 2024",
     location: "Main Stage, RVSCET",
     description:

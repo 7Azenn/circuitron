@@ -1,16 +1,41 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { motion, AnimatePresence } from "framer-motion";
 import {
-  motion,
-  AnimatePresence,
-  useMotionValue,
-  useSpring,
-  useTransform,
-  useReducedMotion,
-} from "framer-motion";
-import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  RotateCcw,
+  Box,
+  Image as ImageIcon,
+} from "lucide-react";
+import RobotStage3D from "./RobotStage3D";
 
-const SHOWCASE_SLIDES = [
+const MODELS_3D = [
+  {
+    id: "crawler",
+    label: "Sensor Crawler",
+    title: "Quadruped Sensor Crawler",
+    subtitle: "Arduino UNO · OLED telemetry · HC-SR04 sonar · 4-leg servo drive",
+    glow: "#00d4ff",
+  },
+  {
+    id: "arm",
+    label: "Robotic Arm",
+    title: "4-DOF Articulated Manipulator",
+    subtitle: "Arduino UNO turntable · 4x SG90 servos · dual-jaw precision gripper",
+    glow: "#f59e0b",
+  },
+  {
+    id: "humanoid",
+    label: "Humanoid",
+    title: "Bipedal Cyber Humanoid",
+    subtitle: "Chest microcontroller shield · cyber visor · multi-axis servo limbs",
+    glow: "#a855f7",
+  },
+];
+
+const FIELD_PHOTOS = [
   {
     id: "smart-agro-rover",
     title: "Autonomous Agro-Rover",
@@ -46,225 +71,228 @@ const SHOWCASE_SLIDES = [
 ];
 
 export default function HeroVisualShowcase() {
-  const [activeIdx, setActiveIdx] = useState(0);
+  const [mode, setMode] = useState("3d"); // '3d' | 'photos'
+  const [activeModel, setActiveModel] = useState("crawler");
+  const [phase, setPhase] = useState("loading");
+  const [rebuildKey, setRebuildKey] = useState(0);
+
+  const [photoIdx, setPhotoIdx] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const shouldReduceMotion = useReducedMotion();
 
-  const activeSlide = SHOWCASE_SLIDES[activeIdx];
-
-  // Subtle 3D Spatial Mouse Tilt
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const smoothX = useSpring(mouseX, { stiffness: 180, damping: 24 });
-  const smoothY = useSpring(mouseY, { stiffness: 180, damping: 24 });
-  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-4.5, 4.5]);
-  const rotateX = useTransform(smoothY, [-0.5, 0.5], [4.5, -4.5]);
+  const current3D = MODELS_3D.find((m) => m.id === activeModel) || MODELS_3D[0];
+  const currentPhoto = FIELD_PHOTOS[photoIdx];
+  const activeGlow = mode === "3d" ? current3D.glow : currentPhoto.glow;
 
   useEffect(() => {
-    if (isPaused) return;
+    if (mode !== "photos" || isPaused) return;
     const timer = setInterval(() => {
-      setActiveIdx((prev) => (prev + 1) % SHOWCASE_SLIDES.length);
+      setPhotoIdx((prev) => (prev + 1) % FIELD_PHOTOS.length);
     }, 4500);
     return () => clearInterval(timer);
-  }, [isPaused]);
+  }, [mode, isPaused]);
 
-  const handleMouseMove = (e) => {
-    if (shouldReduceMotion) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
-    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
-  };
-
-  const handleMouseLeave = () => {
-    setIsPaused(false);
-    mouseX.set(0);
-    mouseY.set(0);
-  };
-
-  const handlePrev = () => {
-    setActiveIdx((prev) => (prev - 1 + SHOWCASE_SLIDES.length) % SHOWCASE_SLIDES.length);
-  };
-
-  const handleNext = () => {
-    setActiveIdx((prev) => (prev + 1) % SHOWCASE_SLIDES.length);
-  };
+  // Automatic fallback if WebGL is disabled
+  useEffect(() => {
+    if (phase === "fallback") setMode("photos");
+  }, [phase]);
 
   return (
-    <div
-      className="relative py-2 sm:py-4 select-none"
-      style={{ perspective: "1200px" }}
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-    >
-      {/* Dynamic Ambient Color Aura matching Active Build */}
+    <div className="relative py-2 select-none">
+      {/* Dynamic Ambient Color Aura matching Active 3D Robot / Build */}
       <motion.div
         aria-hidden="true"
-        animate={{ backgroundColor: activeSlide.glow }}
-        transition={{ duration: 0.9 }}
-        className="pointer-events-none absolute -inset-4 rounded-full opacity-15 blur-[90px]"
+        animate={{ backgroundColor: activeGlow }}
+        transition={{ duration: 0.7 }}
+        className="pointer-events-none absolute -inset-4 rounded-full opacity-15 blur-[95px]"
       />
 
-      {/* Subtle Layered Spatial Glass Card Behind */}
-      <div
-        aria-hidden="true"
-        className="hidden sm:block absolute inset-4 -rotate-2 rounded-[28px] bg-gradient-to-br from-[#00d4ff]/10 via-[#07142b]/40 to-indigo-500/10 border border-white/[0.06] pointer-events-none"
-      />
-
-      {/* Primary 3D Tilt Spatial Frame */}
-      <motion.div
-        style={shouldReduceMotion ? undefined : { rotateX, rotateY }}
-        className="relative rounded-[28px] overflow-hidden bg-[#050d1e]/90 backdrop-blur-2xl border border-white/[0.12] shadow-[0_30px_90px_rgba(0,0,0,0.85),0_0_40px_rgba(0,212,255,0.12)] group"
-      >
-        {/* Top Minimalist Story Progress Bars */}
-        <div className="px-4 sm:px-5 pt-4 pb-2 flex items-center gap-2">
-          {SHOWCASE_SLIDES.map((slide, idx) => {
-            const isActive = idx === activeIdx;
-            const isCompleted = idx < activeIdx;
-            return (
-              <button
-                key={slide.id}
-                type="button"
-                onClick={() => setActiveIdx(idx)}
-                aria-label={`View ${slide.title}`}
-                className="flex-1 h-1.5 rounded-full bg-white/[0.08] overflow-hidden cursor-pointer py-0.5 -my-0.5 group/bar"
-              >
-                <div className="w-full h-1 rounded-full bg-white/10 overflow-hidden">
-                  {isActive ? (
-                    <motion.div
-                      key={`${activeIdx}-${isPaused ? "p" : "r"}`}
-                      initial={{ width: "0%" }}
-                      animate={{ width: isPaused ? "35%" : "100%" }}
-                      transition={{ duration: 4.5, ease: "linear" }}
-                      className="h-full rounded-full"
-                      style={{
-                        backgroundColor: activeSlide.glow,
-                        boxShadow: `0 0 10px ${activeSlide.glow}`,
-                      }}
-                    />
-                  ) : (
-                    <div
-                      className="h-full rounded-full transition-all duration-300"
-                      style={{
-                        width: isCompleted ? "100%" : "0%",
-                        backgroundColor: isCompleted ? "rgba(255,255,255,0.45)" : "transparent",
-                      }}
+      {/* Primary Sleek Spatial Frame */}
+      <div className="relative rounded-[28px] overflow-hidden bg-[#050d1e]/90 backdrop-blur-2xl border border-white/[0.12] shadow-[0_30px_90px_rgba(0,0,0,0.85),0_0_40px_rgba(0,212,255,0.14)]">
+        {/* Top Interactive Model & View Switcher */}
+        <div className="px-3 sm:px-4 py-3 border-b border-white/[0.07] bg-[#040a18]/80 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+          <div className="flex items-center gap-1.5">
+            {MODELS_3D.map((item) => {
+              const isSelected = mode === "3d" && activeModel === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    setMode("3d");
+                    setActiveModel(item.id);
+                  }}
+                  className={`relative px-3 py-1.5 rounded-full text-xs font-mono transition-colors whitespace-nowrap flex items-center gap-1.5 ${
+                    isSelected
+                      ? "text-[#030914] font-bold"
+                      : "text-steel-light hover:text-white bg-white/[0.04] border border-white/10"
+                  }`}
+                >
+                  {isSelected && (
+                    <motion.span
+                      layoutId="hero3DTab"
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-[#00d4ff] shadow-[0_0_16px_rgba(0,212,255,0.55)]"
                     />
                   )}
-                </div>
-              </button>
-            );
-          })}
+                  <Box className="relative z-10 w-3 h-3" />
+                  <span className="relative z-10">{item.label}</span>
+                </button>
+              );
+            })}
+
+            <button
+              type="button"
+              onClick={() => setMode("photos")}
+              className={`relative px-3 py-1.5 rounded-full text-xs font-mono transition-colors whitespace-nowrap flex items-center gap-1.5 ${
+                mode === "photos"
+                  ? "text-[#030914] font-bold"
+                  : "text-steel-light hover:text-white bg-white/[0.04] border border-white/10"
+              }`}
+            >
+              {mode === "photos" && (
+                <motion.span
+                  layoutId="hero3DTab"
+                  transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                  className="absolute inset-0 rounded-full bg-[#00d4ff] shadow-[0_0_16px_rgba(0,212,255,0.55)]"
+                />
+              )}
+              <ImageIcon className="relative z-10 w-3 h-3" />
+              <span className="relative z-10">Field Photos</span>
+            </button>
+          </div>
         </div>
 
-        {/* Clean Visual Display Canvas (Full Uncropped Hardware Frame) */}
-        <div className="relative h-[280px] xs:h-[320px] sm:h-[380px] md:h-[410px] mx-3 sm:mx-4 rounded-2xl overflow-hidden bg-[#030713] border border-white/[0.07] flex items-center justify-center p-3 sm:p-4">
-          {/* Subtle Ambient Blur + Crisp Foreground Image */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeSlide.id}
-              initial={{ opacity: 0, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.98 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute inset-0 flex items-center justify-center p-3 sm:p-5"
-            >
-              <img
-                src={activeSlide.image}
-                alt=""
-                aria-hidden="true"
-                className="absolute inset-0 w-full h-full object-cover blur-3xl opacity-25 scale-110 pointer-events-none"
-              />
-              <img
-                src={activeSlide.image}
-                alt={activeSlide.title}
-                className="relative z-10 max-h-full max-w-full object-contain mx-auto rounded-xl drop-shadow-[0_18px_45px_rgba(0,0,0,0.85)] group-hover:scale-[1.015] transition-transform duration-500"
-              />
-            </motion.div>
-          </AnimatePresence>
-
-          {/* Minimal Floating Corner Pill (Top-Left) */}
-          <div className="absolute top-3 left-3 z-20">
-            <span
-              className="px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-[#040a18]/85 backdrop-blur-md border border-white/15 text-white flex items-center gap-1.5 shadow-lg"
-            >
-              <span
-                className="w-1.5 h-1.5 rounded-full animate-pulse"
-                style={{ backgroundColor: activeSlide.glow }}
-              />
-              <span>{activeSlide.tag}</span>
-            </span>
-          </div>
-
-          {/* Minimal Animated Waveform Pill (Top-Right) */}
+        {/* Main 3D / Photo Display Stage */}
+        <div
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          className="relative h-[320px] xs:h-[360px] sm:h-[400px] md:h-[420px] bg-gradient-to-b from-[#030816] to-[#02050d] overflow-hidden group"
+        >
+          {/* Radial Studio Floor Glow */}
           <div
             aria-hidden="true"
-            className="absolute top-3 right-3 z-20 px-2.5 py-1.5 rounded-full bg-[#040a18]/85 backdrop-blur-md border border-white/15 flex items-center gap-1.5 shadow-lg"
-          >
-            <svg viewBox="0 0 36 14" className="w-7 h-3 overflow-visible">
-              <motion.path
-                d="M1,7 Q5,1 9,7 T17,7 T25,7 T35,7"
-                fill="none"
-                stroke={activeSlide.glow}
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeDasharray="8 3"
-                animate={{ strokeDashoffset: [0, -22] }}
-                transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(ellipse 70% 55% at 50% 62%, rgba(0, 212, 255, 0.14) 0%, transparent 72%)",
+            }}
+          />
+
+          {mode === "3d" ? (
+            <>
+              <RobotStage3D
+                model={activeModel}
+                rebuildKey={rebuildKey}
+                onPhase={setPhase}
+                className="absolute inset-0 w-full h-full"
               />
-            </svg>
-            <span className="text-[10px] font-mono text-white/75 font-semibold">LAB</span>
-          </div>
 
-          {/* Minimal Hover Navigation Arrows */}
-          <button
-            type="button"
-            onClick={handlePrev}
-            aria-label="Previous showcase"
-            className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-[#040a18]/80 hover:bg-[#00d4ff] text-white hover:text-[#030914] border border-white/15 backdrop-blur-md opacity-85 sm:opacity-0 group-hover:opacity-100 transition-all shadow-lg"
-          >
-            <ChevronLeft className="w-4 h-4 stroke-[2.5]" />
-          </button>
+              {/* Top-Left Subtle Live Indicator */}
+              <div className="pointer-events-none absolute top-3 left-3 z-20 px-3 py-1 rounded-full bg-[#040a18]/80 backdrop-blur-md border border-white/15 text-[10px] sm:text-[11px] font-mono text-white flex items-center gap-1.5">
+                <span
+                  className="w-1.5 h-1.5 rounded-full animate-pulse"
+                  style={{ backgroundColor: current3D.glow }}
+                />
+                <span>Interactive 3D Lab</span>
+              </div>
 
-          <button
-            type="button"
-            onClick={handleNext}
-            aria-label="Next showcase"
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-[#040a18]/80 hover:bg-[#00d4ff] text-white hover:text-[#030914] border border-white/15 backdrop-blur-md opacity-85 sm:opacity-0 group-hover:opacity-100 transition-all shadow-lg"
-          >
-            <ChevronRight className="w-4 h-4 stroke-[2.5]" />
-          </button>
+              {/* Top-Right Context Action: Reassemble Button or Physics Hint */}
+              <div className="absolute top-3 right-3 z-20">
+                {phase === "floating" || phase === "rebuilding" ? (
+                  <button
+                    type="button"
+                    onClick={() => setRebuildKey((k) => k + 1)}
+                    disabled={phase === "rebuilding"}
+                    className="px-3.5 py-1.5 rounded-full bg-[#00d4ff] hover:bg-[#38e1ff] text-[#030914] font-mono text-[11px] font-bold shadow-[0_0_20px_rgba(0,212,255,0.6)] flex items-center gap-1.5 transition-all disabled:opacity-50"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    <span>{phase === "rebuilding" ? "Rebuilding..." : "Reassemble"}</span>
+                  </button>
+                ) : (
+                  <div className="pointer-events-none px-3 py-1 rounded-full bg-[#040a18]/80 backdrop-blur-md border border-white/15 text-[10px] font-mono text-steel-light">
+                    Drag to orbit · Click part to explode
+                  </div>
+                )}
+              </div>
+            </>
+          ) : (
+            <div className="relative w-full h-full flex items-center justify-center p-3 sm:p-5">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentPhoto.id}
+                  initial={{ opacity: 0, scale: 0.98 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.35 }}
+                  className="absolute inset-0 flex items-center justify-center p-3 sm:p-5"
+                >
+                  <img
+                    src={currentPhoto.image}
+                    alt=""
+                    aria-hidden="true"
+                    className="absolute inset-0 w-full h-full object-cover blur-3xl opacity-25 scale-110 pointer-events-none"
+                  />
+                  <img
+                    src={currentPhoto.image}
+                    alt={currentPhoto.title}
+                    className="relative z-10 max-h-full max-w-full object-contain mx-auto rounded-xl drop-shadow-[0_18px_45px_rgba(0,0,0,0.85)]"
+                  />
+                </motion.div>
+              </AnimatePresence>
+
+              <div className="absolute top-3 left-3 z-20">
+                <span className="px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-[#040a18]/85 backdrop-blur-md border border-white/15 text-white flex items-center gap-1.5">
+                  <span
+                    className="w-1.5 h-1.5 rounded-full animate-pulse"
+                    style={{ backgroundColor: currentPhoto.glow }}
+                  />
+                  <span>{currentPhoto.tag}</span>
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={() =>
+                  setPhotoIdx((p) => (p - 1 + FIELD_PHOTOS.length) % FIELD_PHOTOS.length)
+                }
+                aria-label="Previous build photo"
+                className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-[#040a18]/80 hover:bg-[#00d4ff] text-white hover:text-[#030914] border border-white/15 backdrop-blur-md transition-all shadow-lg"
+              >
+                <ChevronLeft className="w-4 h-4 stroke-[2.5]" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setPhotoIdx((p) => (p + 1) % FIELD_PHOTOS.length)}
+                aria-label="Next build photo"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-[#040a18]/80 hover:bg-[#00d4ff] text-white hover:text-[#030914] border border-white/15 backdrop-blur-md transition-all shadow-lg"
+              >
+                <ChevronRight className="w-4 h-4 stroke-[2.5]" />
+              </button>
+            </div>
+          )}
         </div>
 
-        {/* Clean Sleek Footer Caption Strip (Below Image, Zero Clutter) */}
-        <div className="px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeSlide.id}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.25 }}
-              className="min-w-0"
-            >
-              <h3 className="font-display font-bold text-base sm:text-xl text-white truncate">
-                {activeSlide.title}
-              </h3>
-              <p className="text-xs sm:text-sm text-steel-light truncate">
-                {activeSlide.subtitle}
-              </p>
-            </motion.div>
-          </AnimatePresence>
+        {/* Clean Sleek Caption Footer */}
+        <div className="px-4 sm:px-6 py-3.5 border-t border-white/[0.07] bg-[#040a18]/90 flex items-center justify-between gap-4">
+          <div className="min-w-0">
+            <h3 className="font-display font-bold text-sm sm:text-lg text-white truncate">
+              {mode === "3d" ? current3D.title : currentPhoto.title}
+            </h3>
+            <p className="text-[11px] sm:text-xs text-steel-light truncate font-mono">
+              {mode === "3d" ? current3D.subtitle : currentPhoto.subtitle}
+            </p>
+          </div>
 
           <Link
-            to={`/projects#${activeSlide.id}`}
+            to="/projects"
             className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/[0.06] hover:bg-[#00d4ff] text-white hover:text-[#030914] border border-white/15 hover:border-[#00d4ff] font-display font-semibold text-xs transition-all"
           >
             <span>Explore</span>
             <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
           </Link>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }

@@ -6,6 +6,7 @@ import Home from "./pages/Home";
 import About from "./pages/About";
 import Domains from "./pages/Domains";
 import Projects from "./pages/Projects";
+import ProjectDetail from "./pages/ProjectDetail";
 import Activities from "./pages/Activities";
 import Gallery from "./pages/Gallery";
 import Team from "./pages/Team";
@@ -24,6 +25,7 @@ export default function App() {
           <Route path="about" element={<About />} />
           <Route path="domains" element={<Domains />} />
           <Route path="projects" element={<Projects />} />
+          <Route path="projects/:id" element={<ProjectDetail />} />
           <Route path="activities" element={<Activities />} />
           <Route path="events" element={<Activities />} />
           <Route path="schedule" element={<Activities />} />

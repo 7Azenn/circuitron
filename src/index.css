@@ -3,212 +3,179 @@
 @tailwind utilities;
 
 :root {
-  --color-graphite: #050816;
-  --color-offwhite: #F2F2EA;
-  --color-lime: #C6F36B;
-  --color-steel: #747C79;
-  --color-navy: #24467F;
-  --color-cyan: #12B5E2;
+  --font-brand: "Unbounded", "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-ui: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-key: "JetBrains Mono", ui-monospace, monospace;
+  --wb-canvas: #dae5ea;
+  --wb-bench: #f0f5f7;
+  --wb-line: #c3d2d9;
+  --wb-ink: #12161c;
+  --wb-ink-2: #2e3744;
+  --wb-ink-3: #526070;
+  --wb-grid: #c5d5dd;
+  --wb-axis: #1048aa;
+  --wb-orange: #1048aa;
+  --wb-blue: #1048aa;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: 'Inter', system-ui, sans-serif;
-    background-color: #050816;
-    color: #F2F2EA;
+    font-family: var(--font-ui);
+    background-color: var(--wb-canvas);
+    color: var(--wb-ink);
+    line-height: 1.5;
   }
 
   body {
-    background-color: #050816;
-    color: #F2F2EA;
+    background-color: var(--wb-canvas);
+    color: var(--wb-ink);
+    font-family: var(--font-ui);
     min-height: 100vh;
     overflow-x: hidden;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Space Grotesk', 'Inter', sans-serif;
-    letter-spacing: -0.02em;
+    font-family: var(--font-brand);
+    letter-spacing: -0.04em;
+    color: #1048aa;
   }
 
-  code, pre, .font-mono, .tech-label {
-    font-family: 'IBM Plex Mono', monospace;
+  code, pre, .font-mono, .font-key {
+    font-family: var(--font-key);
   }
 }
 
-/* Authentic Circuitron.in Background Patterns */
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--wb-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b5c6cf;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1048aa;
+}
+
+/* Clean cool engineering workbench grid on white cards / pale blue-grey page */
+.wb-grid-bg {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(16, 72, 170, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 72, 170, 0.08) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.wb-grid-bg-subtle {
+  background-color: #f6f9fb;
+  background-image:
+    linear-gradient(to right, rgba(16, 72, 170, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 72, 170, 0.06) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* CSS 3D perspective workbench floor (like #cta backdrop) */
+.wb-floor {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: perspective(700px) rotateX(62deg);
+  transform-origin: center top;
+}
+
+/* Authentic Circuitron.in Background Patterns tuned for #DAE5EA & #1048AA */
 .circuit-bg {
-  background-image: linear-gradient(90deg, rgba(0, 191, 255, 0.05) 1px, transparent 1px),
-                    linear-gradient(0deg, rgba(0, 191, 255, 0.05) 1px, transparent 1px);
+  background-image:
+    linear-gradient(90deg, rgba(16, 72, 170, 0.065) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(16, 72, 170, 0.065) 1px, transparent 1px);
   background-size: 40px 40px;
   background-position: center center;
 }
 
 .circuit-bg-glow {
-  background-image: radial-gradient(circle at 50% 25%, rgba(0, 191, 255, 0.16), transparent 60%),
-                    radial-gradient(circle at 85% 75%, rgba(139, 92, 246, 0.12), transparent 50%),
-                    radial-gradient(circle at 15% 65%, rgba(0, 255, 255, 0.09), transparent 50%);
+  background-image:
+    radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.52), transparent 60%),
+    radial-gradient(circle at 85% 75%, rgba(16, 72, 170, 0.1), transparent 50%),
+    radial-gradient(circle at 15% 65%, rgba(41, 171, 226, 0.11), transparent 50%);
 }
 
-/* Custom Scrollbar */
-.bg-radial-vignette {
-  background: radial-gradient(circle at 50% 30%, transparent 20%, #0B0F0E 90%);
+/* Floating Card Shell (#FFFFFF cards on #DAE5EA background) */
+.wb-panel {
+  background-color: #ffffff;
+  border: 1px solid #c3d2d9;
+  border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(18, 22, 28, 0.05), 0 18px 40px -18px rgba(18, 22, 28, 0.14);
 }
 
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+.wb-panel-flat {
+  background-color: #ffffff;
+  border: 1px solid #c3d2d9;
+  border-radius: 18px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-::-webkit-scrollbar-track {
-  background: #0B0F0E;
+.wb-panel-flat:hover {
+  border-color: #1048aa;
+  box-shadow: 0 1px 2px rgba(18, 22, 28, 0.06), 0 18px 40px -18px rgba(16, 72, 170, 0.18);
 }
 
-::-webkit-scrollbar-thumb {
-  background: #232D2A;
-  border-radius: 3px;
+/* Primary & Secondary Tactile Buttons matching Circuitron Blue #1048AA */
+.wb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  border-radius: 9999px;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+  text-decoration: none;
+  cursor: pointer;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #747C79;
+.wb-btn-primary {
+  background-color: #1048aa;
+  color: #ffffff;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.9375rem;
+  box-shadow: inset 0 -3px rgba(8, 30, 74, 0.26), 0 10px 24px -10px rgba(16, 72, 170, 0.45);
 }
 
-/* Engineering schematic & grid backgrounds */
-.bg-schematic-grid {
-  background-image: 
-    linear-gradient(to right, rgba(116, 124, 121, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(116, 124, 121, 0.07) 1px, transparent 1px);
-  background-size: 32px 32px;
+.wb-btn-primary:hover {
+  background-color: #0c398a;
+  transform: translateY(-1px);
 }
 
-.bg-dot-matrix {
-  background-image: radial-gradient(rgba(116, 124, 121, 0.18) 1px, transparent 1px);
-  background-size: 20px 20px;
+.wb-btn-primary:active {
+  transform: translateY(0);
 }
 
-.bg-pcb-traces {
-  background-image: radial-gradient(rgba(198, 243, 107, 0.06) 1px, transparent 0);
-  background-size: 24px 24px;
+.wb-btn-secondary {
+  background-color: #ffffff;
+  color: #1048aa;
+  border: 1.5px solid #1048aa;
+  padding: 0.72rem 1.45rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(18, 22, 28, 0.05);
 }
 
-/* Industrial Corner Markers */
-.industrial-corners {
-  position: relative;
+.wb-btn-secondary:hover {
+  background-color: #f0f5f7;
+  border-color: #0c398a;
+  color: #0c398a;
 }
 
-.industrial-corners::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 8px;
-  height: 8px;
-  border-top: 1px solid #12B5E2;
-  border-left: 1px solid #12B5E2;
-  pointer-events: none;
-}
-
-.industrial-corners::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 8px;
-  height: 8px;
-  border-bottom: 1px solid #12B5E2;
-  border-right: 1px solid #12B5E2;
-  pointer-events: none;
-}
-
-.industrial-corners-cyan {
-  position: relative;
-}
-
-.industrial-corners-cyan::before {
-  content: '';
-  position: absolute;
-  top: -1px;
-  left: -1px;
-  width: 10px;
-  height: 10px;
-  border-top: 2px solid #12B5E2;
-  border-left: 2px solid #12B5E2;
-  pointer-events: none;
-}
-
-.industrial-corners-cyan::after {
-  content: '';
-  position: absolute;
-  bottom: -1px;
-  right: -1px;
-  width: 10px;
-  height: 10px;
-  border-bottom: 2px solid #12B5E2;
-  border-right: 2px solid #12B5E2;
-  pointer-events: none;
-}
-
-/* Precision Technical & Glass Panels */
-.technical-panel {
-  background: rgba(8, 18, 36, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(31, 60, 109, 0.7);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.technical-panel:hover {
-  border-color: rgba(18, 181, 226, 0.6);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.6), 0 0 20px -5px rgba(18, 181, 226, 0.2);
-}
-
-/* World-Class Modern Glassmorphism Cards */
-.glass-card {
-  background: rgba(8, 18, 36, 0.6);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.glass-card:hover {
-  border-color: rgba(18, 181, 226, 0.45);
-  box-shadow: 0 14px 40px -5px rgba(0, 0, 0, 0.7), 0 0 25px -5px rgba(18, 181, 226, 0.25);
-  transform: translateY(-2px);
-}
-
-.glass-card-interactive {
-  background: rgba(9, 20, 40, 0.75);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(18, 181, 226, 0.25);
-  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.7), 0 0 35px -10px rgba(18, 181, 226, 0.2);
-}
-
-/* Radiant Text Gradients */
-.text-gradient-cyan {
-  background: linear-gradient(135deg, #FFFFFF 0%, #00D4FF 55%, #60A5FA 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-gradient-electric {
-  background: linear-gradient(120deg, #FFFFFF 0%, #7CE8FF 38%, #00D4FF 68%, #818CF8 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: textShimmer 8s ease infinite;
-}
-
-.text-gradient-white {
-  background: linear-gradient(180deg, #FFFFFF 0%, #CBD5E1 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Hide scrollbars cleanly for horizontal pill rails */
+/* Hide scrollbars cleanly */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -217,212 +184,14 @@
   scrollbar-width: none;
 }
 
-/* Kinetic Marquee Ribbon */
-@keyframes marqueeScroll {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes textShimmer {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marqueeScroll 34s linear infinite;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
-
-/* Subtle HUD Scanlines */
-.bg-scanlines {
-  background-image: repeating-linear-gradient(
-    0deg,
-    rgba(0, 212, 255, 0.03) 0px,
-    rgba(0, 212, 255, 0.03) 1px,
-    transparent 1px,
-    transparent 4px
-  );
-}
-
-/* Tactile Modern Buttons */
-.btn-glow-cyan {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: linear-gradient(135deg, #12B5E2 0%, #24467F 100%);
-  color: #FFFFFF;
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 600;
-  font-size: 0.875rem;
-  padding: 0.75rem 1.75rem;
-  border-radius: 9999px;
-  box-shadow: 0 0 22px rgba(18, 181, 226, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.btn-glow-cyan:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0 32px rgba(18, 181, 226, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  background: linear-gradient(135deg, #22D3EE 0%, #1D4ED8 100%);
-  color: #FFFFFF;
-}
-
-.btn-glass {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: #F2F2EA;
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 500;
-  font-size: 0.875rem;
-  padding: 0.75rem 1.75rem;
-  border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.btn-glass:hover {
-  background: rgba(18, 181, 226, 0.12);
-  border-color: rgba(18, 181, 226, 0.5);
-  color: #12B5E2;
-  transform: translateY(-2px);
-}
-
-/* Subtle Glowing Backgrounds */
-.bg-radial-hero {
-  background: radial-gradient(ellipse 70% 60% at 50% 10%, rgba(18, 181, 226, 0.12) 0%, rgba(36, 70, 127, 0.08) 45%, transparent 75%);
-}
-
-.bg-radial-section {
-  background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(18, 181, 226, 0.08) 0%, rgba(36, 70, 127, 0.04) 50%, transparent 80%);
-}
-
-/* Clean Button Styles */
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background-color: #C6F36B;
-  color: #0B0F0E;
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 600;
-  font-size: 0.875rem;
-  padding: 0.75rem 1.5rem;
-  border-radius: 2px;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.btn-primary:hover {
-  background-color: #B5E856;
-  transform: translateY(-1px);
-}
-
-.btn-cyan {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background-color: #12B5E2;
-  color: #070A09;
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 600;
-  font-size: 0.875rem;
-  padding: 0.75rem 1.5rem;
-  border-radius: 2px;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  text-decoration: none;
-  cursor: pointer;
-  box-shadow: 0 0 15px -3px rgba(18, 181, 226, 0.3);
-}
-
-.btn-cyan:hover {
-  background-color: #29C9F5;
-  transform: translateY(-1px);
-  box-shadow: 0 0 20px -2px rgba(18, 181, 226, 0.5);
-}
-
-.btn-circuitron {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background-color: #24467F;
-  color: #F2F2EA;
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 600;
-  font-size: 0.875rem;
-  padding: 0.75rem 1.5rem;
-  border-radius: 2px;
-  border: 1px solid rgba(18, 181, 226, 0.4);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.btn-circuitron:hover {
-  background-color: #3662A6;
-  border-color: #12B5E2;
-  color: #FFFFFF;
-  transform: translateY(-1px);
-}
-
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background-color: transparent;
-  color: #F2F2EA;
-  border: 1px solid #232D2A;
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 500;
-  font-size: 0.875rem;
-  padding: 0.75rem 1.5rem;
-  border-radius: 2px;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.btn-secondary:hover {
-  border-color: #747C79;
-  background-color: #121816;
-  color: #C6F36B;
-}
-
-/* Accessibility: Reduced Motion */
+/* Reduced motion guard */
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 }

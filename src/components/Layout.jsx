@@ -7,23 +7,21 @@ import CircuitBackground from "./CircuitBackground";
 
 export default function Layout() {
   return (
-    <div className="flex flex-col min-h-screen bg-[#050816] text-offwhite antialiased relative">
-      <ScrollToTop />
-      
-      {/* Animated Circuitron Background System (Cosmic Navy #050816, Cyan Grid, Glows & Interactive Nodes) */}
+    <div className="relative flex flex-col min-h-screen bg-[#DAE5EA] text-wb-ink font-ui antialiased selection:bg-wb-orange selection:text-white">
       <CircuitBackground />
+      <ScrollToTop />
 
       {/* Skip to Content for Accessibility */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 z-[100] px-4 py-2 bg-lime text-graphite font-mono text-xs font-bold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 z-[100] px-4 py-2 bg-wb-orange text-white font-key text-xs font-semibold rounded-xl"
       >
         Skip to main content
       </a>
 
       <Navbar />
-      
-      <main id="main-content" className="flex-1 relative z-10">
+
+      <main id="main-content" className="relative z-10 flex-1">
         <Outlet />
       </main>
 

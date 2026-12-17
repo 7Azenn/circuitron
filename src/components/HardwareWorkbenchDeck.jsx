@@ -295,7 +295,7 @@ export default function HardwareWorkbenchDeck() {
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden flex items-center justify-center border border-cyan/40 bg-[#050c18] p-1 shadow-[0_0_15px_rgba(0,212,255,0.3)] shrink-0">
             <img
-              src="/logo.png"
+              src="/favicon.svg"
               alt="Circuitron"
               className="w-full h-full object-contain"
             />

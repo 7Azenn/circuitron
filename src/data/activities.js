@@ -1,17 +1,18 @@
 export const activityCategories = [
   "All",
-  "Workshops",
+  "Hands-on Workshops",
   "Technical Sessions",
-  "Competitions",
-  "Demonstrations",
-  "Seminars",
+  "IoT Experiments",
+  "Robotics Demonstrations",
+  "Hardware Training",
+  "Collaborative Projects",
 ];
 
 export const completedActivities = [
   {
     id: "act-01",
     title: "Microcontroller Bring-Up & Embedded C Workshop",
-    type: "Workshops",
+    type: "Hands-on Workshops",
     badge: "Hands-on Workshop",
     date: "October 2024",
     venue: "Circuitron Electronics Lab, RVSCET",
@@ -20,7 +21,7 @@ export const completedActivities = [
     highlights: [
       "Interfaced ultrasonic, PIR, and analog temperature sensors",
       "Hands-on oscilloscope waveform inspection and logic analysis",
-      "Over 45 student engineers built working sensor circuits",
+      "Student engineers built working sensor circuits on breadboards",
     ],
     image: "/assets/gallery/IMG-20251024-WA0003.webp",
     participants: "RVSCET Engineering Students",
@@ -29,14 +30,14 @@ export const completedActivities = [
   {
     id: "act-02",
     title: "All-Terrain Robo-Race Championship & Trials",
-    type: "Competitions",
-    badge: "Robotics Competition",
+    type: "Robotics Demonstrations",
+    badge: "Robotics Demonstration",
     date: "October 2024",
     venue: "Main Campus Arena, RVSCET",
     description:
       "A high-stakes robotics track featuring speed chicanes, 40-degree incline ramps, sand pits, and rock obstacle courses testing chassis suspension, drivetrain torque, and pilot control.",
     highlights: [
-      "Rigorous time-trial runs across 8 multi-terrain zones",
+      "Rigorous time-trial runs across multi-terrain obstacle zones",
       "Chassis durability and telemetry latency benchmarks",
       "Trophy and certificate felicitations for top-performing builds",
     ],
@@ -47,8 +48,8 @@ export const completedActivities = [
   {
     id: "act-03",
     title: "Applied IoT & Smart Infrastructure Exhibition",
-    type: "Demonstrations",
-    badge: "Technical Demonstration",
+    type: "IoT Experiments",
+    badge: "IoT Experiment",
     date: "October 2024",
     venue: "Central Exhibition Hall, RVSCET",
     description:
@@ -66,7 +67,7 @@ export const completedActivities = [
     id: "act-04",
     title: "Robo War Combat Arena Engineering Session",
     type: "Technical Sessions",
-    badge: "Engineering Clinic",
+    badge: "Technical Session",
     date: "October 2024",
     venue: "Hardware Fabrication Lab, RVSCET",
     description:
@@ -83,8 +84,8 @@ export const completedActivities = [
   {
     id: "act-05",
     title: "Clean Energy & Sensor Telemetry Seminar",
-    type: "Seminars",
-    badge: "Technical Seminar",
+    type: "Hardware Training",
+    badge: "Hardware Training",
     date: "September 2024",
     venue: "Seminar Hall 1, RVSCET",
     description:
@@ -101,8 +102,8 @@ export const completedActivities = [
   {
     id: "act-06",
     title: "Young Innovators Mentorship (Eklavya & Lakshya)",
-    type: "Workshops",
-    badge: "Outreach & Mentorship",
+    type: "Collaborative Projects",
+    badge: "Collaborative Outreach",
     date: "October 2024",
     venue: "RVSCET Auditorium",
     description:
@@ -122,8 +123,8 @@ export const featuredWorkshop = {
   id: "iot-workshop-dec-2026",
   title: "5-Day Workshop on Advanced IoT & Its Applications",
   shortTitle: "5-Day Advanced IoT Workshop",
-  type: "Workshops",
-  badge: "OFFICIAL NOTICE • REGISTRATION OPEN",
+  type: "Hands-on Workshops",
+  badge: "ONGOING NOW · 10–16 DEC 2026",
   schedule: "10th – 16th December 2026",
   duration: "5-Day Intensive Workshop",
   venue: "RVSCET Jamshedpur • Circuitron IoT Lab",
@@ -131,14 +132,12 @@ export const featuredWorkshop = {
     "Explore advanced Internet of Things (IoT) architectures, real-world industrial and smart applications, practical hardware demonstrations, and hands-on embedded technical skills.",
   highlights: [
     "Advanced IoT Technologies & Sensor Protocols",
-    "Real-World Applications & Cloud Telemetry",
+    "Real-World Applications & Connected Systems",
     "Practical Hardware Demonstrations",
-    "Hands-On Embedded Technical Skills",
+    "Hands-On Technical & Embedded Skills",
   ],
-  status: "Registration Open",
+  status: "Ongoing Now (10–16 Dec)",
   eligibility: "Open to all interested RVSCET students",
-  registrationUrl:
-    "https://docs.google.com/forms/d/e/1FAIpQLScjm3iepPa9KsIAiEZouXGO5VcTGVb7MgKadb9iz9rgRFuEoA/viewform?usp=publish-editor",
 };
 
 export const upcomingActivities = [
@@ -146,18 +145,17 @@ export const upcomingActivities = [
     id: featuredWorkshop.id,
     title: featuredWorkshop.title,
     type: featuredWorkshop.type,
-    badge: "5-Day Workshop • Registration Open",
+    badge: "Ongoing Workshop · 10–16 Dec",
     schedule: featuredWorkshop.schedule,
     venue: featuredWorkshop.venue,
     description: featuredWorkshop.description,
     status: featuredWorkshop.status,
     eligibility: featuredWorkshop.eligibility,
-    registrationUrl: featuredWorkshop.registrationUrl,
   },
   {
     id: "up-01",
     title: "Weekly Hardware Lab & Prototyping Clinic",
-    type: "Workshops",
+    type: "Hands-on Workshops",
     badge: "Standing Weekly Session",
     schedule: "Every Saturday • 2:00 PM – 5:00 PM",
     venue: "Circuitron Hardware Lab, Dept. of ECE, RVSCET",
@@ -168,14 +166,14 @@ export const upcomingActivities = [
   },
   {
     id: "up-02",
-    title: "Spring Embedded Firmware & RTOS Masterclass",
+    title: "Embedded Firmware & RTOS Lab Series",
     type: "Technical Sessions",
-    badge: "Scheduled Series",
-    schedule: "Upcoming Academic Session",
+    badge: "Recurring Lab Track",
+    schedule: "Academic Term Schedule",
     venue: "Electronics Seminar Hall, RVSCET",
     description:
-      "An intensive technical track focusing on ARM Cortex-M architecture, FreeRTOS task scheduling, inter-process communication, and hardware interrupt optimization.",
-    status: "Curriculum In Review",
+      "An intensive technical track focusing on ARM Cortex-M & ESP32 architecture, FreeRTOS task scheduling, inter-process communication, and hardware interrupt optimization.",
+    status: "Lab Curriculum",
     eligibility: "RVSCET 2nd, 3rd, and 4th Year Engineering Students",
   },
 ];

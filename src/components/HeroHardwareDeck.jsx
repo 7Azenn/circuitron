@@ -160,7 +160,7 @@ export default function HeroHardwareDeck() {
       <div className="bg-[#09152a] border-b border-white/[0.08] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan/30 to-[#050c18] border border-cyan/50 p-1 flex items-center justify-center shadow-[0_0_12px_rgba(0,212,255,0.3)] shrink-0">
-            <img src="/logo.png" alt="Circuitron" className="w-full h-full object-contain" />
+            <img src="/favicon.svg" alt="Circuitron" className="w-full h-full object-contain" />
           </div>
           <div>
             <span className="font-display font-extrabold text-sm text-white tracking-tight flex items-center gap-2">
