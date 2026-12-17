@@ -331,38 +331,146 @@ export function buildSolarTracker() {
   azimuthGroup.add(elevationGroup);
   root.add(azimuthGroup);
 
-  // Orbiting Sun beacon (kept cleanly inside camera FOV above the tracker)
+  // Realistic layered Sun (solar photosphere core + glowing corona sprite + point light + volumetric beam)
   const sunGroup = new THREE.Group();
+
+  const photosphereTex = track(
+    makeCanvasTex(256, 256, (ctx) => {
+      const grad = ctx.createRadialGradient(110, 106, 14, 128, 128, 128);
+      grad.addColorStop(0, "#FFFDF4");
+      grad.addColorStop(0.35, "#FDE047");
+      grad.addColorStop(0.75, "#F59E0B");
+      grad.addColorStop(1, "#EA580C");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 256, 256);
+
+      // Subtle solar granulation cells for realistic photosphere texture
+      for (let i = 0; i < 60; i++) {
+        const x = (Math.sin(i * 12.9898) * 0.5 + 0.5) * 256;
+        const y = (Math.cos(i * 78.233) * 0.5 + 0.5) * 256;
+        const r = 6 + (i % 10);
+        ctx.fillStyle = i % 2 === 0 ? "rgba(255,251,235,0.22)" : "rgba(234,88,12,0.18)";
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    })
+  );
+
   const sunMat = track(
     new THREE.MeshStandardMaterial({
-      color: 0xfde047,
+      map: photosphereTex,
       emissive: 0xf59e0b,
-      emissiveIntensity: 2.0,
-      roughness: 0.15,
+      emissiveMap: photosphereTex,
+      emissiveIntensity: 1.65,
+      roughness: 0.2,
     })
   );
-  const sunCore = new THREE.Mesh(addGeo(new THREE.SphereGeometry(0.26, 24, 24)), sunMat);
+  const sunCore = new THREE.Mesh(addGeo(new THREE.SphereGeometry(0.3, 32, 32)), sunMat);
   sunGroup.add(sunCore);
 
-  const haloMat = track(
-    new THREE.MeshBasicMaterial({
-      color: 0xfef08a,
-      transparent: true,
-      opacity: 0.32,
+  // Soft solar corona & lens flare sprite visible cleanly on bright backgrounds
+  const coronaTex = track(
+    makeCanvasTex(256, 256, (ctx) => {
+      const g = ctx.createRadialGradient(128, 128, 12, 128, 128, 126);
+      g.addColorStop(0, "rgba(255, 252, 225, 0.96)");
+      g.addColorStop(0.24, "rgba(253, 224, 71, 0.72)");
+      g.addColorStop(0.52, "rgba(245, 158, 11, 0.34)");
+      g.addColorStop(0.8, "rgba(234, 88, 12, 0.10)");
+      g.addColorStop(1, "rgba(234, 88, 12, 0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 256, 256);
+
+      // Subtle optical sunbeams
+      ctx.save();
+      ctx.translate(128, 128);
+      for (let i = 0; i < 8; i++) {
+        ctx.rotate(Math.PI / 4);
+        const beam = ctx.createLinearGradient(0, -110, 0, 110);
+        beam.addColorStop(0, "rgba(251, 191, 36, 0)");
+        beam.addColorStop(0.5, "rgba(254, 240, 138, 0.35)");
+        beam.addColorStop(1, "rgba(251, 191, 36, 0)");
+        ctx.fillStyle = beam;
+        ctx.fillRect(-3, -112, 6, 224);
+      }
+      ctx.restore();
     })
   );
-  const sunHalo = new THREE.Mesh(addGeo(new THREE.SphereGeometry(0.42, 20, 20)), haloMat);
-  sunGroup.add(sunHalo);
+  const coronaMat = track(
+    new THREE.SpriteMaterial({
+      map: coronaTex,
+      transparent: true,
+      opacity: 0.92,
+      depthWrite: false,
+    })
+  );
+  const sunCorona = new THREE.Sprite(coronaMat);
+  sunCorona.scale.set(1.55, 1.55, 1);
+  sunGroup.add(sunCorona);
+
+  // Real dynamic PointLight from the Sun casting golden specular reflections across solar cells
+  const sunPointLight = new THREE.PointLight(0xffd27d, 4.5, 16, 1.4);
+  sunGroup.add(sunPointLight);
   root.add(sunGroup);
 
-  // Faint alignment ray from panel center toward sun
-  const rayPts = [new THREE.Vector3(0, 2.7, 0), new THREE.Vector3(0, 4.2, 0)];
-  const rayGeo = addGeo(new THREE.BufferGeometry().setFromPoints(rayPts));
-  const rayMat = track(
-    new THREE.LineBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.55 })
+  // Drifting Overcast Cloud Bank (partially obscures Sun in overcast-cloud scenario)
+  const cloudGroup = new THREE.Group();
+  const cloudMat = track(
+    new THREE.MeshStandardMaterial({
+      color: 0xcbd5e1,
+      emissive: 0x94a3b8,
+      emissiveIntensity: 0.16,
+      roughness: 0.95,
+      metalness: 0.02,
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+    })
   );
-  const sunRay = new THREE.Line(rayGeo, rayMat);
-  root.add(sunRay);
+  const cloudSpecs = [
+    [-0.45, -0.08, 0.36, 0.28],
+    [0.0, 0.06, 0.42, 0.34],
+    [0.44, -0.05, 0.34, 0.26],
+    [-0.22, -0.18, 0.28, 0.22],
+    [0.24, -0.16, 0.3, 0.24],
+    [-1.45, 0.18, 0.32, 0.22],
+    [-1.12, 0.24, 0.38, 0.25],
+    [1.25, 0.22, 0.3, 0.22],
+  ];
+  cloudSpecs.forEach(([cx, cy, cz, r]) => {
+    const puff = new THREE.Mesh(addGeo(new THREE.SphereGeometry(r, 16, 14)), cloudMat);
+    puff.scale.set(1.38, 0.72, 0.92);
+    puff.position.set(cx, cy, cz);
+    cloudGroup.add(puff);
+  });
+  cloudGroup.visible = false;
+  root.add(cloudGroup);
+
+  // Volumetric tapered sunlight beam shaft from Sun toward Solar Panel
+  const beamTex = track(
+    makeCanvasTex(64, 256, (ctx) => {
+      const g = ctx.createLinearGradient(0, 0, 0, 256);
+      g.addColorStop(0, "rgba(253, 224, 71, 0.36)");
+      g.addColorStop(0.55, "rgba(251, 191, 36, 0.16)");
+      g.addColorStop(1, "rgba(251, 191, 36, 0.03)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 64, 256);
+    })
+  );
+  const rayMat = track(
+    new THREE.MeshBasicMaterial({
+      map: beamTex,
+      transparent: true,
+      opacity: 0.48,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+    })
+  );
+  const sunBeam = new THREE.Mesh(
+    addGeo(new THREE.CylinderGeometry(0.18, 0.95, 1, 20, 1, true)),
+    rayMat
+  );
+  root.add(sunBeam);
 
   let currentAz = 0;
   let currentEl = 0.45;
@@ -377,33 +485,60 @@ export function buildSolarTracker() {
 
       // Sun angle driven by selected real-world weather / time-of-day scenario
       let targetIrradiance = 980;
-      let targetSunOpacity = 0.34;
-      let targetRayOpacity = 0.55;
+      let targetCoronaOpacity = 0.92;
+      let targetRayOpacity = 0.48;
+      let targetCloudOpacity = 0;
+      let targetLightIntensity = 4.6;
+      let sunTintHex = 0xf59e0b;
+
       if (scenario === "morning-east") {
         phase += (0.22 * Math.PI - phase) * Math.min(1, dt * 3.5);
         targetIrradiance = 760;
+        sunTintHex = 0xfbbf24;
       } else if (scenario === "sunset-west") {
         phase += (0.8 * Math.PI - phase) * Math.min(1, dt * 3.5);
         targetIrradiance = 520;
+        sunTintHex = 0xea580c;
+        targetCoronaOpacity = 0.88;
+        targetRayOpacity = 0.36;
+        targetLightIntensity = 3.2;
       } else if (scenario === "overcast-cloud") {
         phase = (clock * 0.24) % Math.PI;
         targetIrradiance = solarMode === "ldr" ? 275 : 310;
-        targetSunOpacity = 0.14;
-        targetRayOpacity = 0.18;
+        targetCoronaOpacity = 0.45;
+        targetRayOpacity = 0.14;
+        targetCloudOpacity = 0.86;
+        targetLightIntensity = 1.5;
+        sunTintHex = 0xfde68a;
       } else {
         phase = (clock * 0.32) % Math.PI;
         targetIrradiance = 980;
       }
 
-      haloMat.opacity = targetSunOpacity;
-      rayMat.opacity = targetRayOpacity;
+      coronaMat.opacity += (targetCoronaOpacity - coronaMat.opacity) * Math.min(1, dt * 4);
+      rayMat.opacity += (targetRayOpacity - rayMat.opacity) * Math.min(1, dt * 4);
+      cloudMat.opacity += (targetCloudOpacity - cloudMat.opacity) * Math.min(1, dt * 4);
+      cloudGroup.visible = cloudMat.opacity > 0.02;
+      sunPointLight.intensity += (targetLightIntensity - sunPointLight.intensity) * Math.min(1, dt * 4);
+      sunMat.emissive.setHex(sunTintHex);
 
-      const sunX = Math.cos(phase) * 3.85;
-      const sunY = 2.95 + Math.sin(phase) * 1.95;
-      const sunZ = 1.65 * Math.sin(phase) - 0.1;
+      // Well-framed sky arc so full Sun, Corona, and Clouds stay cleanly inside camera FOV
+      const sunX = Math.cos(phase) * 3.15;
+      const sunY = 2.55 + Math.sin(phase) * 1.25;
+      const sunZ = 1.25 * Math.sin(phase) - 0.1;
 
       sunGroup.position.set(sunX, sunY, sunZ);
-      sunHalo.scale.setScalar(1 + 0.08 * Math.sin(clock * 4));
+      sunCore.rotation.y = clock * 0.25;
+      const coronaPulse = 1.48 + 0.1 * Math.sin(clock * 3.2);
+      sunCorona.scale.set(coronaPulse, coronaPulse, 1);
+
+      if (cloudGroup.visible) {
+        cloudGroup.position.set(
+          sunX + Math.sin(clock * 0.55) * 0.28,
+          sunY - 0.16,
+          sunZ + 0.38
+        );
+      }
 
       // Astronomical calculation vs LDR reactive tracking vs Hybrid
       const dx = sunX;
@@ -432,11 +567,17 @@ export function buildSolarTracker() {
       azimuthGroup.rotation.y = currentAz;
       elevationGroup.rotation.x = currentEl;
 
-      // Update faint sunbeam indicator line
-      const attr = rayGeo.attributes.position;
-      attr.setXYZ(0, 0, 2.75, -0.1);
-      attr.setXYZ(1, sunX, sunY, sunZ);
-      attr.needsUpdate = true;
+      // Orient volumetric sunlight shaft from Sun to Solar Panel center
+      const panelPos = new THREE.Vector3(0, 2.75, -0.1);
+      const sunPos = new THREE.Vector3(sunX, sunY, sunZ);
+      const beamVec = sunPos.clone().sub(panelPos);
+      const beamLen = Math.max(0.2, beamVec.length());
+      sunBeam.position.copy(panelPos).addScaledVector(beamVec, 0.5);
+      sunBeam.scale.set(1, beamLen, 1);
+      sunBeam.quaternion.setFromUnitVectors(
+        new THREE.Vector3(0, 1, 0),
+        beamVec.clone().normalize()
+      );
 
       const azDeg = Math.round((1 - phase / Math.PI) * 180);
       const elDeg = Math.round(90 - (currentEl * 180) / Math.PI);
