@@ -14,10 +14,10 @@ export default function PageHeader({
   const easeCurve = [0.16, 1, 0.3, 1];
 
   return (
-    <section className="relative py-14 sm:py-20 border-b border-wb-line wb-grid-bg overflow-hidden">
+    <section className="relative py-14 sm:py-20 wb-grid-bg overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-          <div className="inline-flex items-center gap-2 text-xs font-key text-wb-ink-3 px-3.5 py-1.5 rounded-full bg-white border border-wb-line shadow-wb-sm">
+          <div className="inline-flex items-center gap-2 text-xs font-key text-wb-ink-3 px-3.5 py-1.5 rounded-full bg-white shadow-wb-sm">
             <Link to="/" className="hover:text-wb-orange transition-colors">
               ROOT
             </Link>
@@ -37,11 +37,11 @@ export default function PageHeader({
 
           <div className="flex items-center gap-2">
             {code && (
-              <span className="px-3 py-1 rounded-full font-key text-xs bg-[#E8EFFA] text-wb-orange border border-wb-orange/30 font-semibold">
+              <span className="px-3 py-1 rounded-full font-key text-xs bg-[#E8EFFA] text-wb-orange font-semibold">
                 {code}
               </span>
             )}
-            <span className="px-3 py-1 rounded-full font-key text-[11px] bg-white text-wb-ink-2 border border-wb-line">
+            <span className="px-3 py-1 rounded-full font-key text-[11px] bg-white text-wb-ink-2 shadow-wb-sm">
               {badge}
             </span>
           </div>

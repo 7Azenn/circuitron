@@ -325,19 +325,13 @@ export default function CircuitBackground() {
       className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#DAE5EA]"
       aria-hidden="true"
     >
-      {/* Layer 1: 40px Circuit Grid Pattern (circuitron.in .circuit-bg) */}
-      <div
-        className="fixed inset-0 circuit-bg pointer-events-none"
-        style={{ zIndex: 0, willChange: "transform", transform: "translateZ(0px)" }}
-      />
-
-      {/* Layer 2: Multi-center Ambient Glows (circuitron.in .circuit-bg-glow) */}
+      {/* Layer 1: Multi-center Ambient Glows */}
       <div
         className="fixed inset-0 circuit-bg-glow pointer-events-none"
         style={{ zIndex: 0, willChange: "transform", transform: "translateZ(0px)" }}
       />
 
-      {/* Layer 3: Interactive Connected Particles & Circuit Traces Canvas */}
+      {/* Layer 2: Interactive Connected Particles & Circuit Traces Canvas */}
       <canvas
         ref={canvasRef}
         className="fixed inset-0 w-full h-full block pointer-events-none"

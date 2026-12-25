@@ -277,7 +277,7 @@ export default function SimulateItSection() {
   return (
     <section
       id="simulate-it"
-      className="py-20 sm:py-28 border-b border-wb-line bg-transparent scroll-mt-[76px]"
+      className="py-20 sm:py-28 bg-transparent scroll-mt-[76px]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Section Header */}
@@ -367,7 +367,7 @@ export default function SimulateItSection() {
         >
           {/* Left: 3D Stage */}
           <div className="lg:col-span-8 wb-panel overflow-hidden flex flex-col min-h-[380px] sm:min-h-[450px]">
-            <div className="px-4 py-2.5 bg-white border-b border-wb-line flex flex-wrap items-center justify-between gap-2 font-key text-xs">
+            <div className="px-4 py-3 bg-white flex flex-wrap items-center justify-between gap-2 font-key text-xs">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-wb-ink font-semibold">
                   {activeProject.shortName.toUpperCase()}
@@ -385,10 +385,10 @@ export default function SimulateItSection() {
                       key={sp}
                       type="button"
                       onClick={() => setSpeedScale(sp)}
-                      className={`px-2 py-0.5 rounded-lg text-[11px] border cursor-pointer ${
+                      className={`px-2 py-0.5 rounded-lg text-[11px] cursor-pointer transition-colors ${
                         speedScale === sp
-                          ? "bg-wb-orange text-white border-wb-orange font-bold"
-                          : "bg-wb-bench border-wb-line text-wb-ink-2 hover:text-wb-ink"
+                          ? "bg-wb-orange text-white font-bold"
+                          : "bg-white text-wb-ink-2 hover:text-wb-ink shadow-wb-sm"
                       }`}
                     >
                       {sp}×
@@ -417,7 +417,7 @@ export default function SimulateItSection() {
               {/* Bottom Interactive System Bar inside Stage */}
               <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2">
                 {activeProject.supportsSolarModes && (
-                  <div className="pointer-events-auto inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-white/95 border border-wb-line shadow-wb-sm">
+                  <div className="pointer-events-auto inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-white/95 shadow-wb-sm">
                     <Sun className="w-3.5 h-3.5 text-amber-500 ml-1.5 mr-0.5" />
                     {activeProject.modes.map((m) => (
                       <button
@@ -437,7 +437,7 @@ export default function SimulateItSection() {
                 )}
 
                 {activeProject.supportsFireControls && (
-                  <div className="pointer-events-auto inline-flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-white/95 border border-wb-line shadow-wb-sm">
+                  <div className="pointer-events-auto inline-flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-white/95 shadow-wb-sm">
                     <button
                       type="button"
                       onClick={() => {
@@ -463,7 +463,7 @@ export default function SimulateItSection() {
                   </div>
                 )}
 
-                <span className="px-3 py-1 rounded-full bg-white/90 border border-wb-line font-key text-[11px] text-wb-ink-3 ml-auto">
+                <span className="px-3 py-1 rounded-full bg-white/90 font-key text-[11px] text-wb-ink-3 shadow-wb-sm ml-auto">
                   Drag stage to rotate 360°
                 </span>
               </div>
@@ -486,10 +486,10 @@ export default function SimulateItSection() {
                         key={proj.id}
                         type="button"
                         onClick={() => handleSelectProject(proj)}
-                        className={`p-3 rounded-xl border text-left transition-colors cursor-pointer space-y-1 ${
+                        className={`p-3 rounded-xl text-left transition-all cursor-pointer space-y-1 ${
                           selected
-                            ? "bg-[#1048AA] text-white border-[#1048AA]"
-                            : "bg-wb-bench border-wb-line text-wb-ink hover:border-[#1048AA]"
+                            ? "bg-[#1048AA] text-white shadow-[0_8px_20px_-8px_rgba(16,72,170,0.45)]"
+                            : "bg-wb-bench text-wb-ink hover:bg-[#E8EFFA]"
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
@@ -517,8 +517,8 @@ export default function SimulateItSection() {
                 </div>
               </div>
 
-              {/* Project-Relevant Operating Conditions (replaces Gravity/Drop) */}
-              <div className="space-y-2 pt-1 border-t border-wb-line">
+              {/* Project-Relevant Operating Conditions */}
+              <div className="space-y-2 pt-1">
                 <span className="font-key text-xs text-wb-ink-3 font-semibold uppercase tracking-wider block">
                   {activeProject.scenariosTitle}
                 </span>
@@ -538,10 +538,10 @@ export default function SimulateItSection() {
                             fireResetFlagRef.current = true;
                           }
                         }}
-                        className={`p-2.5 rounded-xl border text-left transition-colors cursor-pointer ${
+                        className={`p-2.5 rounded-xl text-left transition-all cursor-pointer ${
                           isActive
-                            ? "bg-wb-orange text-white border-wb-orange font-bold"
-                            : "bg-wb-bench border-wb-line text-wb-ink hover:border-wb-orange"
+                            ? "bg-wb-orange text-white font-bold shadow-[0_8px_18px_-8px_rgba(16,72,170,0.4)]"
+                            : "bg-wb-bench text-wb-ink hover:bg-[#E8EFFA]"
                         }`}
                       >
                         <div className="font-ui text-xs font-bold flex items-center gap-1.5">
@@ -564,20 +564,20 @@ export default function SimulateItSection() {
                 </div>
               </div>
 
-              {/* Live Sensor & Hardware Telemetry */}
-              <div className="pt-3 border-t border-wb-line space-y-2 font-key text-xs">
+              {/* Live Sensor & Hardware Telemetry (clean open metrics, no nested boxes) */}
+              <div className="pt-2 space-y-2.5 font-key text-xs">
                 <span className="text-[10px] text-wb-ink-3 uppercase tracking-wider block">
                   Live Sensor Telemetry
                 </span>
-                <div className="grid grid-cols-2 gap-2">
-                  <div className="p-2.5 rounded-xl bg-wb-bench border border-wb-line space-y-1">
+                <div className="grid grid-cols-2 gap-x-4 gap-y-3">
+                  <div className="space-y-1">
                     <span className="text-[10px] text-wb-ink-3 block truncate">
                       {telemetry.primaryMetric.label}
                     </span>
                     <span className="text-wb-ink font-bold text-sm tabular-nums block">
                       {telemetry.primaryMetric.value}
                     </span>
-                    <div className="h-1 w-full bg-white rounded-full overflow-hidden">
+                    <div className="h-1 w-full bg-[#F0F5F7] rounded-full overflow-hidden">
                       <div
                         className="h-full w-full bg-[#1048AA] rounded-full transition-transform duration-150 ease-out"
                         style={{
@@ -588,14 +588,14 @@ export default function SimulateItSection() {
                     </div>
                   </div>
 
-                  <div className="p-2.5 rounded-xl bg-wb-bench border border-wb-line space-y-1">
+                  <div className="space-y-1">
                     <span className="text-[10px] text-wb-ink-3 block truncate">
                       {telemetry.secondaryMetric.label}
                     </span>
                     <span className="text-wb-ink font-bold text-sm tabular-nums block">
                       {telemetry.secondaryMetric.value}
                     </span>
-                    <div className="h-1 w-full bg-white rounded-full overflow-hidden">
+                    <div className="h-1 w-full bg-[#F0F5F7] rounded-full overflow-hidden">
                       <div
                         className="h-full w-full bg-[#1048AA] rounded-full transition-transform duration-150 ease-out"
                         style={{
@@ -606,14 +606,14 @@ export default function SimulateItSection() {
                     </div>
                   </div>
 
-                  <div className="p-2.5 rounded-xl bg-wb-bench border border-wb-line space-y-1">
+                  <div className="space-y-1">
                     <span className="text-[10px] text-wb-ink-3 block truncate">
                       {telemetry.thirdMetric.label}
                     </span>
                     <span className="text-[#1048AA] font-bold text-xs sm:text-sm tabular-nums block truncate">
                       {telemetry.thirdMetric.value}
                     </span>
-                    <div className="h-1 w-full bg-white rounded-full overflow-hidden">
+                    <div className="h-1 w-full bg-[#F0F5F7] rounded-full overflow-hidden">
                       <div
                         className="h-full w-full bg-[#177A3C] rounded-full transition-transform duration-150 ease-out"
                         style={{
@@ -624,14 +624,14 @@ export default function SimulateItSection() {
                     </div>
                   </div>
 
-                  <div className="p-2.5 rounded-xl bg-wb-bench border border-wb-line space-y-1">
+                  <div className="space-y-1">
                     <span className="text-[10px] text-wb-ink-3 block truncate">
                       {telemetry.fourthMetric.label}
                     </span>
                     <span className="text-wb-ink font-bold text-xs sm:text-sm tabular-nums block truncate">
                       {telemetry.fourthMetric.value}
                     </span>
-                    <div className="h-1 w-full bg-white rounded-full overflow-hidden">
+                    <div className="h-1 w-full bg-[#F0F5F7] rounded-full overflow-hidden">
                       <div
                         className="h-full w-full bg-[#1048AA] rounded-full transition-transform duration-150 ease-out"
                         style={{
@@ -645,15 +645,15 @@ export default function SimulateItSection() {
               </div>
             </div>
 
-            <div className="pt-2.5 border-t border-wb-line font-key text-[11px] text-wb-ink-3">
+            <div className="pt-1 font-key text-[11px] text-wb-ink-3">
               {activeProject.footerSpec}
             </div>
           </div>
         </motion.div>
 
-        {/* Detailed Interactive Engineering Documentation Panel for Active Project */}
-        <div className="wb-panel p-5 sm:p-6 bg-white space-y-5">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-wb-line">
+        {/* Detailed Open Engineering Documentation for Active Project */}
+        <div className="pt-4 space-y-6">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1">
               <span className="font-key text-[11px] text-[#1048AA] font-bold uppercase tracking-wider">
                 {activeProject.category}
@@ -666,14 +666,14 @@ export default function SimulateItSection() {
               </p>
             </div>
 
-            <div className="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-wb-bench border border-wb-line shrink-0">
+            <div className="inline-flex flex-wrap items-center gap-1.5 shrink-0">
               <button
                 type="button"
                 onClick={() => setSpecTab("architecture")}
-                className={`px-3 py-1.5 rounded-lg font-key text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
+                className={`px-3.5 py-1.5 rounded-full font-key text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
                   specTab === "architecture"
                     ? "bg-[#1048AA] text-white"
-                    : "text-wb-ink-2 hover:text-wb-ink"
+                    : "bg-white/80 text-wb-ink-2 hover:text-wb-ink"
                 }`}
               >
                 <Layers className="w-3.5 h-3.5" />
@@ -682,10 +682,10 @@ export default function SimulateItSection() {
               <button
                 type="button"
                 onClick={() => setSpecTab("components")}
-                className={`px-3 py-1.5 rounded-lg font-key text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
+                className={`px-3.5 py-1.5 rounded-full font-key text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
                   specTab === "components"
                     ? "bg-[#1048AA] text-white"
-                    : "text-wb-ink-2 hover:text-wb-ink"
+                    : "bg-white/80 text-wb-ink-2 hover:text-wb-ink"
                 }`}
               >
                 <Cpu className="w-3.5 h-3.5" />
@@ -694,10 +694,10 @@ export default function SimulateItSection() {
               <button
                 type="button"
                 onClick={() => setSpecTab("modes")}
-                className={`px-3 py-1.5 rounded-lg font-key text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
+                className={`px-3.5 py-1.5 rounded-full font-key text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
                   specTab === "modes"
                     ? "bg-[#1048AA] text-white"
-                    : "text-wb-ink-2 hover:text-wb-ink"
+                    : "bg-white/80 text-wb-ink-2 hover:text-wb-ink"
                 }`}
               >
                 <Code2 className="w-3.5 h-3.5" />
@@ -709,11 +709,11 @@ export default function SimulateItSection() {
           </div>
 
           {specTab === "architecture" && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-2">
               {activeProject.architecture.map((node) => (
                 <div
                   key={node.step}
-                  className="p-4 rounded-xl bg-wb-bench border border-wb-line flex flex-col justify-between space-y-2"
+                  className="flex flex-col justify-between space-y-1.5"
                 >
                   <span className="font-key text-[11px] font-bold text-[#1048AA]">
                     STAGE {node.step}
@@ -728,18 +728,13 @@ export default function SimulateItSection() {
           )}
 
           {specTab === "components" && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-4 pt-2">
               {activeProject.components.map((item) => (
-                <div
-                  key={item.component}
-                  className="px-4 py-3 rounded-xl bg-wb-bench border border-wb-line flex items-start justify-between gap-3"
-                >
-                  <div>
-                    <div className="font-ui text-xs sm:text-sm font-bold text-wb-ink">
-                      {item.component}
-                    </div>
-                    <div className="text-xs text-wb-ink-2 mt-0.5">{item.purpose}</div>
+                <div key={item.component} className="space-y-0.5">
+                  <div className="font-ui text-xs sm:text-sm font-bold text-[#1048AA]">
+                    {item.component}
                   </div>
+                  <div className="text-xs text-wb-ink-2">{item.purpose}</div>
                 </div>
               ))}
             </div>
@@ -752,10 +747,10 @@ export default function SimulateItSection() {
                   key={m.id}
                   type="button"
                   onClick={() => setSolarMode(m.id)}
-                  className={`p-4 rounded-xl border text-left transition-colors cursor-pointer space-y-2 ${
+                  className={`p-4 rounded-xl text-left transition-colors cursor-pointer space-y-2 ${
                     solarMode === m.id
-                      ? "bg-[#E8EFFA] border-[#1048AA]"
-                      : "bg-wb-bench border-wb-line hover:border-[#1048AA]"
+                      ? "bg-[#E8EFFA] shadow-wb-sm"
+                      : "bg-wb-bench hover:bg-[#EDF2F7]"
                   }`}
                 >
                   <span className="font-key text-[11px] font-bold text-[#1048AA] uppercase">
@@ -780,7 +775,7 @@ export default function SimulateItSection() {
                   {activeProject.features.map((feat) => (
                     <li
                       key={feat}
-                      className="px-3 py-2 rounded-lg bg-wb-bench border border-wb-line flex items-center gap-2"
+                      className="px-3 py-2 rounded-lg bg-wb-bench flex items-center gap-2"
                     >
                       <span className="w-1.5 h-1.5 rounded-full bg-[#1048AA] shrink-0" />
                       <span>{feat}</span>
@@ -796,7 +791,7 @@ export default function SimulateItSection() {
                 <pre className="p-4 rounded-xl bg-[#12161C] text-[#DAE5EA] font-key text-[11px] sm:text-xs overflow-x-auto leading-relaxed">
                   <code>{activeProject.firmwareCode}</code>
                 </pre>
-                <div className="p-3.5 rounded-xl bg-[#FEF2F2] border border-[#FECACA] text-[#991B1B] text-xs leading-relaxed flex items-start gap-2.5">
+                <div className="p-3.5 rounded-xl bg-[#FEF2F2] text-[#991B1B] text-xs leading-relaxed flex items-start gap-2.5">
                   <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-[#DC2626]" />
                   <span>{activeProject.safetyNote}</span>
                 </div>

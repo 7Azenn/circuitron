@@ -8,7 +8,7 @@ const CARDS = [
     desc: "Learn electronics through practical experiments and hands-on projects.",
     diagram: (
       <svg viewBox="0 0 220 96" className="w-full h-24">
-        <rect x="14" y="18" width="192" height="60" rx="10" fill="#FFFFFF" stroke="#C3D2D9" />
+        <rect x="14" y="18" width="192" height="60" rx="10" fill="#FFFFFF" />
         <rect x="34" y="34" width="60" height="28" rx="6" fill="#12161C" />
         <path d="M94 48 H134" stroke="#1048AA" strokeWidth="2.5" strokeDasharray="4 4" />
         <circle cx="156" cy="48" r="14" fill="#DAE5EA" stroke="#12161C" strokeWidth="2" />
@@ -69,7 +69,7 @@ export default function WhyCircuitronSection() {
   return (
     <section
       id="why-circuitron"
-      className="py-20 sm:py-28 border-b border-wb-line bg-transparent scroll-mt-[76px]"
+      className="py-20 sm:py-28 bg-transparent scroll-mt-[76px]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="space-y-3 max-w-2xl">
@@ -99,7 +99,7 @@ export default function WhyCircuitronSection() {
               className="group wb-panel p-5 flex flex-col justify-between space-y-5 hover:-translate-y-1 transition-transform"
             >
               <div className="space-y-4">
-                <div className="rounded-xl wb-grid-bg border border-wb-line p-3">
+                <div className="py-1">
                   {card.diagram}
                 </div>
                 <span className="font-key text-xs text-wb-orange font-semibold block">

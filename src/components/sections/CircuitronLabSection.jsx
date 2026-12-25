@@ -8,7 +8,7 @@ export default function CircuitronLabSection() {
   return (
     <section
       id="lab-workspace"
-      className="py-20 sm:py-24 border-b border-wb-line bg-transparent scroll-mt-[76px]"
+      className="py-20 sm:py-24 bg-transparent scroll-mt-[76px]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Heading */}

@@ -18,12 +18,9 @@ const SimulateItSection = lazy(() =>
 
 function LabSectionFallback({ id, label }) {
   return (
-    <section
-      id={id}
-      className="py-24 border-b border-wb-line bg-wb-canvas scroll-mt-[76px]"
-    >
+    <section id={id} className="py-24 bg-transparent scroll-mt-[76px]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="h-[420px] wb-panel flex items-center justify-center font-key text-xs text-wb-ink-3">
+        <div className="h-[420px] flex items-center justify-center font-key text-xs text-wb-ink-3">
           Initializing {label}...
         </div>
       </div>

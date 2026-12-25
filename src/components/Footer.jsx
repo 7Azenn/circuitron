@@ -26,9 +26,9 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-transparent border-t border-wb-line text-[#12161C] relative z-10">
+    <footer className="bg-transparent text-[#12161C] relative z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-wb-line">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-10">
           {/* Brand & Mission (5 cols) */}
           <div className="lg:col-span-5 space-y-5">
             <div className="flex flex-wrap items-center gap-3.5">
@@ -37,14 +37,14 @@ export default function Footer() {
                 alt="Circuitron — IoT and Embedded System Club"
                 className="h-11 sm:h-12 w-auto object-contain shrink-0"
               />
-              <div className="w-11 h-11 rounded-xl bg-white border border-wb-line p-1.5 flex items-center justify-center shrink-0">
+              <div className="w-11 h-11 rounded-xl bg-white shadow-wb-sm p-1.5 flex items-center justify-center shrink-0">
                 <img
                   src="/assets/rvscet-logo.webp"
                   alt="RVS College of Engineering and Technology Logo"
                   className="w-full h-full object-contain"
                 />
               </div>
-              <div className="sm:pl-2 sm:border-l sm:border-wb-line">
+              <div className="sm:pl-1">
                 <p className="font-key text-[11px] text-wb-orange font-semibold uppercase tracking-wider">
                   Explore. Experiment. Engineer.
                 </p>
@@ -69,7 +69,7 @@ export default function Footer() {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-wb-line hover:border-wb-orange text-xs font-ui font-semibold text-wb-ink hover:text-wb-orange transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white shadow-wb-sm hover:bg-[#E8EFFA] text-xs font-ui font-semibold text-wb-ink hover:text-wb-orange transition-colors"
                     aria-label={`Circuitron on ${social.name}`}
                   >
                     <span>{social.name}</span>
@@ -124,7 +124,7 @@ export default function Footer() {
               Campus &amp; Contact
             </h4>
 
-            <div className="p-4 rounded-2xl bg-white border border-wb-line space-y-3 text-xs">
+            <div className="space-y-3 text-xs pt-1">
               <a
                 href={clubInfo.address.mapUrl}
                 target="_blank"
@@ -170,7 +170,7 @@ export default function Footer() {
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-wb-line flex items-center gap-2.5">
+              <div className="pt-2 flex items-center gap-2.5">
                 <MessageSquare className="w-4 h-4 text-wb-orange shrink-0" />
                 <a
                   href={clubInfo.contact.whatsapp}
@@ -208,7 +208,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="font-key text-[11px] flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-wb-line text-wb-ink-2">
+          <div className="font-key text-[11px] flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white shadow-wb-sm text-wb-ink-2">
             <span className="w-1.5 h-1.5 rounded-full bg-wb-axis" />
             <span>RVS College of Engineering &amp; Technology · Est. {clubInfo.foundedYear}</span>
           </div>

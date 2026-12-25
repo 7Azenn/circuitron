@@ -45,10 +45,10 @@ export default function LightboxModal({
         animate={{ scale: 1, opacity: 1, y: 0 }}
         exit={{ scale: 0.96, opacity: 0, y: 10 }}
         transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-        className="relative max-w-5xl w-full bg-white border border-wb-line rounded-2xl shadow-wb-panel flex flex-col max-h-[94vh] overflow-hidden"
+        className="relative max-w-5xl w-full bg-white rounded-2xl shadow-wb-panel flex flex-col max-h-[94vh] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-wb-line bg-wb-bench text-xs font-key text-wb-ink-3">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-3 bg-wb-bench text-xs font-key text-wb-ink-3">
           <div className="flex items-center gap-3">
             <span className="text-wb-orange font-semibold flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-wb-orange" />
@@ -63,7 +63,7 @@ export default function LightboxModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 text-wb-ink hover:text-wb-orange bg-white rounded-lg border border-wb-line transition-colors"
+            className="p-1.5 text-wb-ink hover:text-wb-orange bg-white rounded-lg shadow-wb-sm transition-colors cursor-pointer"
             aria-label="Close modal"
           >
             <X className="w-4 h-4" />
@@ -82,7 +82,7 @@ export default function LightboxModal({
               <button
                 type="button"
                 onClick={onPrev}
-                className="absolute left-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-white hover:bg-wb-orange hover:text-white border border-wb-line text-wb-ink transition-all z-20 shadow-wb-sm"
+                className="absolute left-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-white hover:bg-wb-orange hover:text-white text-wb-ink transition-all z-20 shadow-wb-sm cursor-pointer"
                 aria-label="Previous photograph"
               >
                 <ChevronLeft className="w-5 h-5" />
@@ -91,7 +91,7 @@ export default function LightboxModal({
               <button
                 type="button"
                 onClick={onNext}
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-white hover:bg-wb-orange hover:text-white border border-wb-line text-wb-ink transition-all z-20 shadow-wb-sm"
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-white hover:bg-wb-orange hover:text-white text-wb-ink transition-all z-20 shadow-wb-sm cursor-pointer"
                 aria-label="Next photograph"
               >
                 <ChevronRight className="w-5 h-5" />
@@ -100,12 +100,12 @@ export default function LightboxModal({
           )}
         </div>
 
-        <div className="p-4 sm:p-5 bg-white border-t border-wb-line space-y-2">
+        <div className="p-4 sm:p-5 bg-white space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-brand font-bold text-base sm:text-lg text-[#1048AA]">
               {item.title}
             </h3>
-            <span className="px-2.5 py-0.5 text-[11px] font-key rounded-full bg-[#E8EFFA] text-wb-orange border border-wb-orange/30 font-semibold">
+            <span className="px-2.5 py-0.5 text-[11px] font-key rounded-full bg-[#E8EFFA] text-wb-orange font-semibold">
               {item.category}
             </span>
           </div>
@@ -116,7 +116,7 @@ export default function LightboxModal({
             </p>
           )}
 
-          <div className="flex flex-wrap items-center gap-4 pt-2 text-[11px] font-key text-wb-ink-3 border-t border-wb-line">
+          <div className="flex flex-wrap items-center gap-4 pt-2 text-[11px] font-key text-wb-ink-3">
             {item.date && (
               <span className="flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5 text-wb-orange" />

@@ -174,10 +174,10 @@ export default function Navbar() {
       initial={shouldReduceMotion ? false : { y: -8, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-      className={`sticky top-0 left-0 right-0 z-50 h-[76px] transition-colors duration-200 border-b relative ${
+      className={`sticky top-0 left-0 right-0 z-50 h-[76px] transition-all duration-200 relative ${
         scrolled
-          ? "bg-[#DAE5EA]/92 backdrop-blur-md border-wb-line shadow-[0_1px_12px_rgba(18,22,28,0.06)]"
-          : "bg-[#DAE5EA]/75 backdrop-blur-sm border-wb-line"
+          ? "bg-[#DAE5EA]/90 backdrop-blur-md shadow-[0_8px_28px_-14px_rgba(16,42,84,0.16)]"
+          : "bg-[#DAE5EA]/70 backdrop-blur-sm"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-3">
@@ -193,8 +193,8 @@ export default function Navbar() {
             alt="Circuitron — IoT and Embedded System Club"
             className="h-9 sm:h-10 w-auto object-contain shrink-0 transition-transform duration-200 group-hover:scale-[1.02]"
           />
-          <span className="hidden xl:inline-block pl-2.5 border-l border-wb-line font-ui text-[13px] font-medium text-[#12161C]/75">
-            by RVSCET
+          <span className="hidden xl:inline-block pl-1 font-ui text-[13px] font-medium text-[#12161C]/65">
+            · RVSCET
           </span>
         </Link>
 
@@ -231,10 +231,10 @@ export default function Navbar() {
           <a
             href="/#contact"
             onClick={(e) => handleActionClick(e, "contact", "contact")}
-            className={`hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-full border-[1.5px] font-ui font-semibold text-sm whitespace-nowrap transition-all ${
+            className={`hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-full font-ui font-semibold text-sm whitespace-nowrap transition-all ${
               isHome && activeSection === "contact"
-                ? "bg-white border-[#1048AA] text-[#1048AA] shadow-wb-sm"
-                : "border-[#1048AA] bg-transparent text-[#1048AA] hover:bg-[#1048AA]/10"
+                ? "bg-[#E8EFFA] text-[#1048AA] shadow-wb-sm"
+                : "bg-white/90 text-[#1048AA] shadow-wb-sm hover:bg-white hover:-translate-y-0.5"
             }`}
           >
             <span>Join Club</span>
@@ -244,7 +244,7 @@ export default function Navbar() {
             href="/#lab-workspace"
             onClick={(e) => handleActionClick(e, "lab-workspace", "lab-workspace")}
             className={`hidden sm:inline-flex wb-btn wb-btn-primary py-2 px-4 xl:px-5 text-sm whitespace-nowrap ${
-              inLabSection ? "ring-2 ring-[#1048AA]/35 ring-offset-2 ring-offset-[#DAE5EA]" : ""
+              inLabSection ? "shadow-[0_12px_28px_-8px_rgba(16,72,170,0.55)]" : ""
             }`}
           >
             <span>Explore Lab</span>
@@ -254,7 +254,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setIsOpen((prev) => !prev)}
-            className="lg:hidden w-10 h-10 flex items-center justify-center rounded-xl bg-white border border-wb-line text-[#12161C] hover:border-[#1048AA] transition-colors focus:outline-none cursor-pointer"
+            className="lg:hidden w-10 h-10 flex items-center justify-center rounded-xl bg-white shadow-wb-sm text-[#12161C] hover:text-[#1048AA] transition-colors focus:outline-none cursor-pointer"
             aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={isOpen}
           >
@@ -271,7 +271,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:hidden bg-[#DAE5EA] border-b border-wb-line shadow-wb-panel px-4 py-4 space-y-1.5"
+            className="lg:hidden bg-[#DAE5EA]/95 backdrop-blur-md shadow-wb-panel px-4 py-4 space-y-1.5"
           >
             {NAV_ITEMS.map((item, idx) => {
               const active = isItemActive(item);
@@ -284,7 +284,7 @@ export default function Navbar() {
                   className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-ui font-medium transition-colors ${
                     active
                       ? "bg-[#1048AA] text-white font-bold"
-                      : "bg-white/80 text-[#12161C] hover:bg-white hover:text-[#1048AA]"
+                      : "bg-white/85 text-[#12161C] hover:bg-white hover:text-[#1048AA]"
                   }`}
                 >
                   <span>{item.name}</span>
@@ -299,11 +299,11 @@ export default function Navbar() {
               );
             })}
 
-            <div className="pt-2.5 border-t border-wb-line grid grid-cols-2 gap-2.5">
+            <div className="pt-2.5 grid grid-cols-2 gap-2.5">
               <a
                 href="/#contact"
                 onClick={(e) => handleActionClick(e, "contact", "contact")}
-                className="inline-flex items-center justify-center gap-1.5 rounded-full border-[1.5px] border-[#1048AA] bg-white text-[#1048AA] font-ui font-semibold py-2.5 text-sm"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white text-[#1048AA] font-ui font-semibold py-2.5 text-sm shadow-wb-sm"
               >
                 <UserPlus className="w-4 h-4" />
                 <span>Join Club</span>

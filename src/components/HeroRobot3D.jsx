@@ -45,7 +45,7 @@ export default function HeroRobot3D({ fullBleed = false }) {
     container.appendChild(dom);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(fullBleed ? 0xdae5ea : 0xffffff, 16, 36);
+    scene.fog = new THREE.Fog(0xdae5ea, 16, 36);
     const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 200);
     const lookTarget = new THREE.Vector3(0, 1.25, 0);
 
@@ -355,7 +355,7 @@ export default function HeroRobot3D({ fullBleed = false }) {
         <img
           src="/assets/gallery/smart-agro-rover-demonstration.webp"
           alt="Circuitron Autonomous Rover Prototype"
-          className="max-h-52 rounded-xl object-contain border border-wb-line"
+          className="max-h-52 rounded-xl object-contain"
         />
       </div>
     );
@@ -393,10 +393,10 @@ export default function HeroRobot3D({ fullBleed = false }) {
                 }
               }}
               style={{ top: 0, left: 0 }}
-              className={`pointer-events-auto absolute flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-key transition-colors border shadow-wb-sm cursor-pointer ${
+              className={`pointer-events-auto absolute flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-key transition-all cursor-pointer ${
                 isSelected
-                  ? "bg-wb-orange text-white border-wb-orange font-semibold"
-                  : "bg-white/95 text-wb-ink border-wb-line hover:border-wb-orange"
+                  ? "bg-wb-orange text-white font-semibold shadow-[0_10px_22px_-8px_rgba(16,72,170,0.45)]"
+                  : "bg-white/95 text-wb-ink shadow-[0_8px_18px_-8px_rgba(16,42,84,0.22)] hover:text-[#1048AA]"
               }`}
             >
               <span
@@ -417,10 +417,10 @@ export default function HeroRobot3D({ fullBleed = false }) {
         <button
           type="button"
           onClick={() => controlsApiRef.current?.toggleExplode()}
-          className={`px-3 py-1.5 rounded-xl text-xs font-ui font-semibold border transition-colors flex items-center gap-1.5 shadow-wb-sm ${
+          className={`px-3 py-1.5 rounded-xl text-xs font-ui font-semibold transition-all flex items-center gap-1.5 shadow-[0_8px_18px_-8px_rgba(16,42,84,0.18)] cursor-pointer ${
             exploded
-              ? "bg-wb-orange text-white border-wb-orange"
-              : "bg-white/95 text-wb-ink border-wb-line hover:border-wb-ink-3"
+              ? "bg-wb-orange text-white"
+              : "bg-[#F0F5F7] text-wb-ink hover:bg-[#E8EFFA] hover:text-[#1048AA]"
           }`}
         >
           <Layers className="w-3.5 h-3.5" />
@@ -430,7 +430,7 @@ export default function HeroRobot3D({ fullBleed = false }) {
         <button
           type="button"
           onClick={() => controlsApiRef.current?.resetView()}
-          className="px-3 py-1.5 rounded-xl text-xs font-ui font-semibold bg-white/95 text-wb-ink border border-wb-line hover:border-wb-ink-3 transition-colors flex items-center gap-1.5 shadow-wb-sm"
+          className="px-3 py-1.5 rounded-xl text-xs font-ui font-semibold bg-[#F0F5F7] text-wb-ink hover:bg-[#E8EFFA] hover:text-[#1048AA] transition-all flex items-center gap-1.5 shadow-[0_8px_18px_-8px_rgba(16,42,84,0.18)] cursor-pointer"
           title="Reset 3D Camera"
         >
           <RotateCcw className="w-3.5 h-3.5" />
@@ -452,10 +452,10 @@ export default function HeroRobot3D({ fullBleed = false }) {
                   controlsApiRef.current?.focusSubsystem(anchor.id);
                 }
               }}
-              className={`px-2 py-1 rounded-full text-[9.5px] font-key border shadow-wb-sm ${
+              className={`px-2.5 py-1 rounded-full text-[9.5px] font-key shadow-wb-sm ${
                 isSelected
-                  ? "bg-wb-orange text-white border-wb-orange font-semibold"
-                  : "bg-white/95 text-wb-ink border-wb-line"
+                  ? "bg-wb-orange text-white font-semibold"
+                  : "bg-white/95 text-wb-ink"
               }`}
             >
               {anchor.code} / {anchor.label.split(" ")[0]}
@@ -483,7 +483,7 @@ export default function HeroRobot3D({ fullBleed = false }) {
           <div className="hidden lg:block" />
         )}
 
-        <div className="px-3 py-1 rounded-full bg-white/90 border border-wb-line font-key text-[11px] text-wb-ink-3 shadow-wb-sm ml-auto">
+        <div className="px-3 py-1 rounded-full bg-white/80 backdrop-blur-xs font-key text-[11px] text-wb-ink-3 ml-auto">
           {exploded
             ? "Drag to rotate · Click prototype to assemble"
             : "Drag to rotate · Click prototype to explode"}

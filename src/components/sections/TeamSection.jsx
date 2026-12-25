@@ -11,7 +11,7 @@ export default function TeamSection() {
   return (
     <section
       id="team"
-      className="py-20 sm:py-28 border-b border-wb-line bg-transparent scroll-mt-[76px]"
+      className="py-20 sm:py-28 bg-white/60 backdrop-blur-xs scroll-mt-[76px]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -54,9 +54,9 @@ export default function TeamSection() {
                   delay: shouldReduceMotion ? 0 : idx * 0.06,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="wb-panel p-5 sm:p-6 flex flex-col sm:flex-row gap-5 items-center sm:items-start hover:-translate-y-0.5 transition-transform duration-200"
+                className="flex flex-col sm:flex-row gap-5 items-center sm:items-start"
               >
-                <div className="w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-xl overflow-hidden bg-wb-bench border border-wb-line">
+                <div className="w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-2xl overflow-hidden shadow-wb-panel">
                   <img
                     src={fac.image}
                     alt={fac.name}
@@ -96,10 +96,10 @@ export default function TeamSection() {
                   delay: shouldReduceMotion ? 0 : Math.min(idx * 0.03, 0.21),
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="group wb-panel p-4 flex flex-col justify-between space-y-4 hover:-translate-y-0.5 transition-transform duration-200"
+                className="group flex flex-col justify-between space-y-3"
               >
                 <div className="space-y-3">
-                  <div className="aspect-square rounded-xl overflow-hidden bg-wb-bench border border-wb-line">
+                  <div className="aspect-square rounded-2xl overflow-hidden bg-white shadow-wb-sm">
                     <img
                       src={member.image}
                       alt={member.name}
@@ -121,7 +121,7 @@ export default function TeamSection() {
                 </div>
 
                 {member.linkedin && (
-                  <div className="pt-2.5 border-t border-wb-line flex items-center justify-between text-[11px] font-key">
+                  <div className="pt-2 flex items-center justify-between text-[11px] font-key">
                     <span className="text-wb-ink-3">CIRCUITRON</span>
                     <a
                       href={member.linkedin}

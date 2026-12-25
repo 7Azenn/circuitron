@@ -121,6 +121,9 @@ function RobotShowcaseCard({ card, index, isTouched, onTouchActivate, onOpenLab 
     const vid = videoRef.current;
     if (!vid || shouldReduceMotion) return;
     if (isActive) {
+      if (vid.readyState === 0) {
+        vid.load();
+      }
       vid.currentTime = 0;
       const playPromise = vid.play();
       if (playPromise && typeof playPromise.catch === "function") {
@@ -196,10 +199,10 @@ function RobotShowcaseCard({ card, index, isTouched, onTouchActivate, onOpenLab 
         }}
         whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
         transition={{ type: "spring", stiffness: 260, damping: 20 }}
-        className={`group relative flex flex-col justify-between overflow-hidden rounded-[22px] border bg-white transition-colors duration-300 cursor-pointer select-none ${
+        className={`group relative flex flex-col justify-between overflow-hidden rounded-[22px] bg-white transition-all duration-300 cursor-pointer select-none ${
           isActive
-            ? "border-[#1048AA] shadow-[0_20px_42px_-12px_rgba(16,72,170,0.22)]"
-            : "border-wb-line shadow-wb-sm"
+            ? "shadow-[0_22px_46px_-12px_rgba(16,72,170,0.26)]"
+            : "shadow-wb-panel"
         }`}
       >
         {/* Interactive Stage Area */}
@@ -241,7 +244,7 @@ function RobotShowcaseCard({ card, index, isTouched, onTouchActivate, onOpenLab 
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="none"
             aria-label={`${card.title} — ${card.actionLabel} animation`}
             className={`pointer-events-none absolute inset-0 z-10 h-full w-full object-contain p-2 mix-blend-multiply transition-opacity duration-200 ${
               isActive && !shouldReduceMotion ? "opacity-100" : "opacity-0"
@@ -250,7 +253,7 @@ function RobotShowcaseCard({ card, index, isTouched, onTouchActivate, onOpenLab 
 
           {/* Subtle status badge hint */}
           <span
-            className={`pointer-events-none absolute top-3 right-3 z-20 rounded-full border border-wb-orange/35 bg-white/95 px-2.5 py-0.5 font-key text-[10px] font-semibold text-wb-orange shadow-xs transition-all duration-200 ${
+            className={`pointer-events-none absolute top-3 right-3 z-20 rounded-full bg-white/95 px-3 py-0.5 font-key text-[10px] font-semibold text-wb-orange shadow-wb-sm transition-all duration-200 ${
               isActive ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-1"
             }`}
           >
@@ -258,8 +261,8 @@ function RobotShowcaseCard({ card, index, isTouched, onTouchActivate, onOpenLab 
           </span>
         </div>
 
-        {/* Footer Info */}
-        <div className="relative z-10 border-t border-wb-line/70 px-5 py-4 flex items-start justify-between gap-3 bg-white">
+        {/* Footer Info (seamless on white surface) */}
+        <div className="relative z-10 px-5 pb-5 pt-2 flex items-start justify-between gap-3 bg-white">
           <div>
             <h3
               className={`font-ui text-[15px] font-bold transition-colors ${
@@ -325,7 +328,7 @@ export default function ShowcaseCatalogSection() {
       {/* SECTION A — ROBOTS MADE IN CIRCUITRON */}
       <section
         id="robots-showcase"
-        className="bg-transparent py-20 sm:py-24 border-b border-wb-line scroll-mt-[76px]"
+        className="bg-transparent py-20 sm:py-24 scroll-mt-[76px]"
       >
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -371,7 +374,7 @@ export default function ShowcaseCatalogSection() {
       {/* SECTION B — REAL PARTS, READY TO USE */}
       <section
         id="real-parts"
-        className="bg-transparent py-20 sm:py-24 border-b border-wb-line scroll-mt-[76px]"
+        className="bg-transparent py-20 sm:py-24 scroll-mt-[76px]"
       >
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto">
@@ -394,65 +397,56 @@ export default function ShowcaseCatalogSection() {
             </p>
           </div>
 
-          <div
-            className="mt-12 rounded-[28px] border border-wb-line bg-white p-5 sm:p-8 lg:p-10 shadow-wb-panel"
-            style={{
-              backgroundImage:
-                "linear-gradient(to right, rgba(16,72,170,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(16,72,170,0.06) 1px, transparent 1px)",
-              backgroundSize: "32px 32px",
-            }}
-          >
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-              {REAL_PARTS_CARDS.map((part) => (
-                <motion.button
-                  key={part.id}
-                  type="button"
-                  whileHover={shouldReduceMotion ? undefined : { y: -4 }}
-                  whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
-                  onClick={() => handleAddRealPart(part)}
-                  className="group flex flex-col items-center text-center focus:outline-none cursor-pointer"
-                >
-                  <div className="relative h-[165px] w-full flex items-center justify-center p-2 transition-transform duration-300 group-hover:-translate-y-1.5">
-                    <img
-                      src={part.image}
-                      alt={part.name}
-                      loading="lazy"
-                      className="max-h-full max-w-[200px] object-contain drop-shadow-sm"
+          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+            {REAL_PARTS_CARDS.map((part) => (
+              <motion.button
+                key={part.id}
+                type="button"
+                whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+                whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
+                onClick={() => handleAddRealPart(part)}
+                className="group flex flex-col items-center text-center focus:outline-none cursor-pointer"
+              >
+                <div className="relative h-[165px] w-full flex items-center justify-center p-2 transition-transform duration-300 group-hover:-translate-y-1.5">
+                  <img
+                    src={part.image}
+                    alt={part.name}
+                    loading="lazy"
+                    className="max-h-full max-w-[200px] object-contain drop-shadow-sm"
+                  />
+                </div>
+
+                <div className="mt-2 inline-flex flex-col items-center px-4 py-1.5">
+                  <div className="flex items-center gap-1.5 text-[14px] font-bold text-[#1048AA] group-hover:text-[#0C398A]">
+                    <span
+                      className="h-2 w-2 rounded-full shrink-0"
+                      style={{ backgroundColor: part.dot }}
                     />
+                    <span>{part.name}</span>
                   </div>
-
-                  <div className="mt-2 inline-flex flex-col items-center rounded-full border border-wb-line bg-[#F0F5F7] px-5 py-2 shadow-sm transition-all group-hover:border-[#1048AA] group-hover:shadow-md">
-                    <div className="flex items-center gap-1.5 text-[13px] font-bold text-wb-ink">
-                      <span
-                        className="h-2 w-2 rounded-full shrink-0"
-                        style={{ backgroundColor: part.dot }}
-                      />
-                      <span>{part.name}</span>
-                    </div>
-                    <span className="text-[11px] text-wb-ink-3 mt-0.5">
-                      {part.subtitle}
-                    </span>
-                  </div>
-                </motion.button>
-              ))}
-            </div>
-
-            {toast && (
-              <div className="mt-8 flex justify-center">
-                <button
-                  type="button"
-                  onClick={jumpToLab}
-                  className="inline-flex items-center gap-2 rounded-full border border-wb-orange/40 bg-white px-4 py-2 text-[12.5px] font-semibold text-wb-ink shadow-sm hover:border-wb-orange cursor-pointer"
-                >
-                  <CheckCircle2 className="w-4 h-4 text-[#22A653]" />
-                  <span>{toast}</span>
-                  <span className="text-wb-orange flex items-center gap-0.5">
-                    Open Circuitron Lab <ArrowUpRight className="w-3.5 h-3.5" />
+                  <span className="text-[12px] text-wb-ink-2 mt-0.5">
+                    {part.subtitle}
                   </span>
-                </button>
-              </div>
-            )}
+                </div>
+              </motion.button>
+            ))}
           </div>
+
+          {toast && (
+            <div className="mt-8 flex justify-center">
+              <button
+                type="button"
+                onClick={jumpToLab}
+                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-[12.5px] font-semibold text-wb-ink shadow-wb-sm hover:bg-[#F0F5F7] cursor-pointer"
+              >
+                <CheckCircle2 className="w-4 h-4 text-[#22A653]" />
+                <span>{toast}</span>
+                <span className="text-wb-orange flex items-center gap-0.5">
+                  Open Circuitron Lab <ArrowUpRight className="w-3.5 h-3.5" />
+                </span>
+              </button>
+            </div>
+          )}
         </div>
       </section>
     </>

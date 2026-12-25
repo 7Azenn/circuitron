@@ -34,7 +34,7 @@ export default function EngineeringProgressBar({
         </motion.span>
       </div>
 
-      <div className="h-2.5 w-full bg-[#FFFFFF] border border-wb-line overflow-hidden relative rounded-full">
+      <div className="h-2.5 w-full bg-[#FFFFFF] overflow-hidden relative rounded-full shadow-inner">
         <motion.div
           initial={{ scaleX: shouldReduceMotion ? clamped / 100 : 0 }}
           animate={{ scaleX: filled ? clamped / 100 : 0 }}

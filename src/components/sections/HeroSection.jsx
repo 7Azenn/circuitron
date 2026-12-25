@@ -15,7 +15,7 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="relative bg-transparent border-b border-wb-line lg:min-h-[calc(100vh-76px)] flex items-center py-10 sm:py-14 lg:py-12 overflow-hidden"
+      className="relative bg-transparent lg:min-h-[calc(100vh-76px)] flex items-center py-10 sm:py-14 lg:py-12 overflow-hidden"
     >
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
@@ -31,11 +31,11 @@ export default function HeroSection() {
               <button
                 type="button"
                 onClick={() => scrollToId("iot-workshop-notice")}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#1048AA]/30 hover:border-[#1048AA] text-[11px] font-key font-semibold text-[#1048AA] transition-colors cursor-pointer shadow-wb-sm"
+                className="inline-flex items-center gap-2 text-[11.5px] font-key font-semibold text-[#1048AA] hover:text-[#0C398A] transition-colors cursor-pointer"
               >
                 <span className="h-2 w-2 rounded-full bg-[#1048AA]" />
                 <span>Completed · 5-Day IoT Workshop (10–16 Dec)</span>
-                <ArrowUpRight className="w-3 h-3" />
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </button>
             </motion.div>
 
@@ -56,19 +56,17 @@ export default function HeroSection() {
               />
 
               {/* Institutional Affiliation: RVS College of Engineering and Technology, Jamshedpur */}
-              <div className="inline-flex items-center gap-3 px-3.5 py-2 rounded-2xl bg-white border border-wb-line shadow-wb-sm text-left max-w-full">
-                <div className="w-10 h-10 rounded-xl bg-white border border-wb-line p-1 flex items-center justify-center shrink-0">
-                  <img
-                    src="/assets/rvscet-logo.webp"
-                    alt="RVS College of Engineering and Technology, Jamshedpur Logo"
-                    className="w-full h-full object-contain"
-                  />
-                </div>
+              <div className="inline-flex items-center gap-3 pt-1 text-left max-w-full">
+                <img
+                  src="/assets/rvscet-logo.webp"
+                  alt="RVS College of Engineering and Technology, Jamshedpur Logo"
+                  className="w-10 h-10 object-contain shrink-0 rounded-lg"
+                />
                 <div className="min-w-0">
                   <span className="font-key text-[10px] font-semibold uppercase tracking-wider text-[#1048AA] block leading-tight">
                     Official Club of
                   </span>
-                  <span className="font-ui text-[13.5px] sm:text-[14.5px] font-bold text-[#12161C] leading-snug block">
+                  <span className="font-ui text-[14px] sm:text-[15px] font-bold text-[#12161C] leading-snug block">
                     RVS College of Engineering and Technology, Jamshedpur
                   </span>
                 </div>
@@ -104,7 +102,7 @@ export default function HeroSection() {
               <button
                 type="button"
                 onClick={() => scrollToId("projects")}
-                className="inline-flex items-center justify-center px-7 py-3 rounded-full border-[1.5px] border-[#1048AA] bg-transparent hover:bg-[#1048AA]/10 text-[#1048AA] font-ui font-semibold text-[15px] transition-all cursor-pointer"
+                className="inline-flex items-center justify-center px-7 py-3 rounded-full bg-white hover:bg-[#E8EFFA] text-[#1048AA] font-ui font-semibold text-[15px] shadow-[0_8px_22px_-10px_rgba(16,72,170,0.24)] transition-all hover:-translate-y-0.5 cursor-pointer"
               >
                 See projects
               </button>
@@ -129,7 +127,7 @@ export default function HeroSection() {
             </motion.div>
           </div>
 
-          {/* RIGHT: 01 / Interactive 3D Prototype Card Beside Hero */}
+          {/* RIGHT: Seamless Open-Canvas 3D Prototype Beside Hero Copy */}
           <motion.div
             id="rover-3d"
             initial={{
@@ -141,21 +139,14 @@ export default function HeroSection() {
             transition={{ duration: 0.55, delay: 0.1, ease: easeCurve }}
             className="lg:col-span-7 xl:col-span-6 scroll-mt-[84px]"
           >
-            <div className="wb-panel overflow-hidden bg-white">
-              <div className="px-4 py-2.5 bg-white border-b border-wb-line flex items-center justify-between font-key text-[11px]">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#1048AA]" />
-                  <span className="font-bold text-[#1048AA] uppercase tracking-wider">
-                    01 / Interactive 3D Prototype
-                  </span>
-                </div>
-                <span className="text-wb-ink-3 hidden sm:inline">
-                  4WD ESP32 Rover · Click pins to inspect
+            <div className="relative h-[400px] sm:h-[470px] lg:h-[520px] w-full">
+              <div className="pointer-events-none absolute top-3 left-3 z-20 flex items-center gap-2 font-key text-[11px]">
+                <span className="w-2 h-2 rounded-full bg-[#1048AA]" />
+                <span className="font-bold text-[#1048AA] uppercase tracking-wider">
+                  01 / Interactive 3D Prototype
                 </span>
               </div>
-              <div className="relative h-[370px] sm:h-[440px] lg:h-[490px] w-full bg-white">
-                <HeroRobot3D fullBleed={false} />
-              </div>
+              <HeroRobot3D fullBleed={false} />
             </div>
           </motion.div>
         </div>

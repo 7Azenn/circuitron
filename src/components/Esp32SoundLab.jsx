@@ -1086,9 +1086,9 @@ export default function Esp32SoundLab() {
   };
 
   return (
-    <div className="rounded-[26px] border border-wb-line bg-white p-4 sm:p-6 shadow-wb-panel space-y-5">
+    <div className="space-y-6">
       {/* Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-wb-line">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-[#1048AA] text-white flex items-center justify-center shrink-0">
             <Volume2 className="w-5 h-5" />
@@ -1112,20 +1112,20 @@ export default function Esp32SoundLab() {
               setInspectorPart("buzzer");
               setInspectorOpen((o) => !o);
             }}
-            className={`px-3 py-1 rounded-full font-key text-[11px] font-semibold border transition-colors cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-full font-key text-[11px] font-semibold transition-colors cursor-pointer ${
               inspectorOpen
-                ? "bg-[#1048AA] text-white border-[#1048AA]"
-                : "bg-[#F0F5F7] border-wb-line text-[#1048AA] hover:border-[#1048AA]"
+                ? "bg-[#1048AA] text-white shadow-wb-sm"
+                : "bg-[#F0F5F7] text-[#1048AA] hover:bg-[#E8EFFA]"
             }`}
           >
             {inspectorOpen ? "Hide Siren Controls" : "Configure Siren / Buzzer"}
           </button>
 
           <span
-            className={`px-3 py-1 rounded-full font-key text-[11px] font-semibold border ${
+            className={`px-3.5 py-1.5 rounded-full font-key text-[11px] font-semibold ${
               simState === "running"
-                ? "bg-[#E9F8EE] border-[#22A653]/40 text-[#187941]"
-                : "bg-[#F0F5F7] border-wb-line text-wb-ink-2"
+                ? "bg-[#E9F8EE] text-[#187941]"
+                : "bg-[#F0F5F7] text-wb-ink-2"
             }`}
           >
             {simState === "running"
@@ -1142,7 +1142,7 @@ export default function Esp32SoundLab() {
         {/* LEFT: 3D ESP32 Breadboard Stage + 5 Callouts + Closeable Piezo Buzzer Card + Schematic */}
         <div
           ref={stageWrapRef}
-          className="lg:col-span-7 relative rounded-[22px] border border-wb-line bg-[#F0F5F7] min-h-[500px] sm:min-h-[560px] overflow-hidden flex flex-col justify-between"
+          className="lg:col-span-7 relative rounded-[24px] bg-white/90 min-h-[500px] sm:min-h-[560px] overflow-hidden flex flex-col justify-between shadow-wb-panel"
         >
           <div ref={canvasHostRef} className="absolute inset-0 w-full h-full" />
 
@@ -1175,9 +1175,9 @@ export default function Esp32SoundLab() {
                   type="button"
                   onClick={() => cameraCtrlRef.current?.focusPart(def.part)}
                   style={def.boxPos}
-                  className="hidden sm:flex absolute z-10 max-w-[178px] text-left items-start gap-2 rounded-xl border border-wb-line bg-white/95 px-2.5 py-2 shadow-sm hover:border-[#1048AA] hover:shadow-md transition-all cursor-pointer backdrop-blur-xs"
+                  className="hidden sm:flex absolute z-10 max-w-[178px] text-left items-start gap-2 rounded-xl bg-white/95 px-2.5 py-2 shadow-[0_6px_18px_-6px_rgba(16,42,84,0.2)] hover:shadow-md hover:-translate-y-0.5 transition-all cursor-pointer backdrop-blur-xs"
                 >
-                  <span className="w-6 h-6 rounded-lg bg-[#F0F5F7] border border-wb-line flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-6 h-6 rounded-lg bg-[#F0F5F7] flex items-center justify-center shrink-0 mt-0.5">
                     {renderCalloutIcon(def.id)}
                   </span>
                   <div className="min-w-0">
@@ -1195,8 +1195,8 @@ export default function Esp32SoundLab() {
 
           {/* Piezo Buzzer / Part Inspector Dialog (Opens when Passive Buzzer / 3D part clicked) */}
           {inspectorOpen ? (
-            <div className="relative z-20 m-3.5 sm:m-4 max-w-[270px] rounded-2xl border border-[#C3D2D9] bg-white/95 p-3.5 shadow-lg backdrop-blur-sm space-y-3">
-              <div className="flex items-center justify-between border-b border-[#C3D2D9] pb-2">
+            <div className="relative z-20 m-3.5 sm:m-4 max-w-[270px] rounded-2xl bg-white/95 p-3.5 shadow-lg backdrop-blur-sm space-y-3">
+              <div className="flex items-center justify-between pb-1.5">
                 <span className="font-brand font-bold text-xs uppercase tracking-wide text-[#1048AA] flex items-center gap-1.5">
                   <Sliders className="w-3.5 h-3.5 text-wb-orange" />
                   <span>
@@ -1320,7 +1320,7 @@ export default function Esp32SoundLab() {
 
           {/* Subtle Workbench Watermark + Bottom Controls + Schematic */}
           <div className="relative z-10 m-3.5 sm:m-4 flex flex-wrap items-end justify-between gap-3 pointer-events-none">
-            <div className="pointer-events-auto flex flex-wrap items-center gap-1.5 rounded-2xl border border-[#C3D2D9] bg-white/95 p-1.5 shadow-sm">
+            <div className="pointer-events-auto flex flex-wrap items-center gap-1.5 rounded-2xl bg-white/95 p-1.5 shadow-wb-sm">
               <button
                 type="button"
                 onClick={() => cameraCtrlRef.current?.turnLeft()}
@@ -1368,15 +1368,15 @@ export default function Esp32SoundLab() {
                   setInspectorOpen(false);
                   cameraCtrlRef.current?.resetView();
                 }}
-                className="px-2 py-1 rounded-lg bg-[#EBF1F4] text-[11px] font-key font-semibold text-[#1048AA] hover:border-wb-orange cursor-pointer"
+                className="px-2 py-1 rounded-lg bg-[#EBF1F4] text-[11px] font-key font-semibold text-[#1048AA] hover:bg-[#DCE7F5] cursor-pointer"
               >
                 Reset
               </button>
             </div>
 
             {showSchematic && (
-              <div className="pointer-events-auto rounded-xl border border-[#C3D2D9] bg-white/95 p-2 shadow-md w-[205px]">
-                <div className="flex items-center justify-between font-key text-[9.5px] font-bold text-[#1048AA] pb-1 border-b border-[#C3D2D9]">
+              <div className="pointer-events-auto rounded-xl bg-white/95 p-2.5 shadow-md w-[205px]">
+                <div className="flex items-center justify-between font-key text-[9.5px] font-bold text-[#1048AA] pb-1.5">
                   <span>SCHEMATIC</span>
                   <button
                     type="button"
@@ -1416,10 +1416,10 @@ export default function Esp32SoundLab() {
           </div>
         </div>
 
-        {/* RIGHT: Stacked Lesson Card + Try It Yourself Code & Serial Monitor */}
-        <div className="lg:col-span-5 flex flex-col gap-4">
-          <div className="rounded-[22px] border border-wb-line bg-[#F8FAFC] p-4 sm:p-5 shadow-wb-sm space-y-3">
-            <div className="flex items-center gap-4 border-b border-wb-line pb-2 text-xs font-ui font-bold">
+        {/* RIGHT: Seamless Lesson Info + Live Code & Serial Output */}
+        <div className="lg:col-span-5 flex flex-col gap-5 rounded-[24px] bg-white p-5 sm:p-6 shadow-wb-panel">
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-ui font-bold">
               {[
                 { id: "overview", label: "OVERVIEW" },
                 { id: "pinout", label: "PINOUT" },
@@ -1430,10 +1430,10 @@ export default function Esp32SoundLab() {
                   key={t.id}
                   type="button"
                   onClick={() => setInfoTab(t.id)}
-                  className={`pb-1.5 -mb-[9px] border-b-2 transition-colors cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-full transition-all cursor-pointer ${
                     infoTab === t.id
-                      ? "border-[#1048AA] text-[#1048AA]"
-                      : "border-transparent text-wb-ink-3 hover:text-[#12161C]"
+                      ? "bg-[#1048AA] text-white"
+                      : "bg-[#F0F5F7] text-wb-ink-3 hover:text-[#12161C]"
                   }`}
                 >
                   {t.label}
@@ -1454,7 +1454,7 @@ export default function Esp32SoundLab() {
                 </p>
                 <div className="space-y-2 pt-1 text-[12.5px] text-[#12161C]">
                   <div className="flex items-center gap-2.5">
-                    <span className="w-7 h-7 rounded-lg bg-white border border-wb-line flex items-center justify-center shrink-0">
+                    <span className="w-7 h-7 rounded-lg bg-white shadow-wb-sm flex items-center justify-center shrink-0">
                       <Volume2 className="w-3.5 h-3.5 text-[#1048AA]" />
                     </span>
                     <span>
@@ -1465,7 +1465,7 @@ export default function Esp32SoundLab() {
                     </span>
                   </div>
                   <div className="flex items-center gap-2.5">
-                    <span className="w-7 h-7 rounded-lg bg-white border border-wb-line flex items-center justify-center shrink-0">
+                    <span className="w-7 h-7 rounded-lg bg-white shadow-wb-sm flex items-center justify-center shrink-0">
                       <Terminal className="w-3.5 h-3.5 text-[#1048AA]" />
                     </span>
                     <span>
@@ -1477,7 +1477,7 @@ export default function Esp32SoundLab() {
                     </span>
                   </div>
                   <div className="flex items-center gap-2.5">
-                    <span className="w-7 h-7 rounded-lg bg-white border border-wb-line flex items-center justify-center shrink-0">
+                    <span className="w-7 h-7 rounded-lg bg-white shadow-wb-sm flex items-center justify-center shrink-0">
                       <Clock className="w-3.5 h-3.5 text-[#1048AA]" />
                     </span>
                     <span>Click the buzzer in 3D to pick the siren and its speed</span>
@@ -1491,7 +1491,7 @@ export default function Esp32SoundLab() {
                 {PINOUT_ROWS.map((row) => (
                   <div
                     key={row.pin}
-                    className="flex items-start justify-between gap-3 rounded-xl border border-wb-line bg-white px-3 py-2 text-xs"
+                    className="flex items-start justify-between gap-3 rounded-xl bg-white px-3 py-2 text-xs shadow-wb-sm"
                   >
                     <div className="flex items-center gap-2 font-key font-bold text-[#12161C]">
                       <span
@@ -1528,9 +1528,9 @@ export default function Esp32SoundLab() {
             )}
 
             {infoTab === "specs" && (
-              <div className="divide-y divide-wb-line text-xs">
+              <div className="space-y-1.5 text-xs">
                 {SPECS_ROWS.map(([k, v]) => (
-                  <div key={k} className="py-1.5 flex justify-between gap-2">
+                  <div key={k} className="py-1.5 px-2.5 rounded-lg bg-white flex justify-between gap-2">
                     <span className="font-key text-wb-ink-3">{k}</span>
                     <span className="font-semibold text-[#12161C] text-right">{v}</span>
                   </div>
@@ -1539,7 +1539,7 @@ export default function Esp32SoundLab() {
             )}
           </div>
 
-          <div className="rounded-[22px] border border-wb-line bg-[#F8FAFC] p-4 shadow-wb-sm flex-1 flex flex-col justify-between space-y-3">
+          <div className="pt-2 flex-1 flex flex-col justify-between space-y-3">
             <div className="flex items-center justify-between gap-2">
               <span className="font-brand font-bold text-xs tracking-wider uppercase text-[#1048AA] flex items-center gap-1.5">
                 <FileCode2 className="w-3.5 h-3.5 text-[#1048AA]" />
@@ -1549,7 +1549,7 @@ export default function Esp32SoundLab() {
                 <button
                   type="button"
                   onClick={handleCopyCode}
-                  className="p-2 rounded-xl border border-wb-line bg-white text-[#12161C] hover:border-[#1048AA] cursor-pointer"
+                  className="p-2 rounded-xl bg-white text-[#12161C] hover:text-[#1048AA] shadow-wb-sm cursor-pointer"
                   title="Copy Arduino C++ code"
                 >
                   {copied ? <Check className="w-3.5 h-3.5 text-[#22A653]" /> : <Copy className="w-3.5 h-3.5" />}
@@ -1578,7 +1578,7 @@ export default function Esp32SoundLab() {
               </div>
             </div>
 
-            <div className="max-h-[190px] overflow-y-auto rounded-xl border border-wb-line bg-white p-2.5 font-key text-[11px] leading-[1.5]">
+            <div className="max-h-[190px] overflow-y-auto rounded-xl bg-[#F6F9FB] p-3 font-key text-[11px] leading-[1.5]">
               {sketchLines.map((line, i) => {
                 const highlight =
                   simState === "running" && (line.kind === "tone" || line.kind === "delay");
@@ -1598,7 +1598,7 @@ export default function Esp32SoundLab() {
               })}
             </div>
 
-            <div className="rounded-xl border border-wb-line bg-white p-2.5 space-y-1">
+            <div className="rounded-xl bg-[#F6F9FB] p-3 space-y-1">
               <div className="flex items-center justify-between font-key text-[10px] font-bold uppercase tracking-wider">
                 <span className="flex items-center gap-1.5 text-[#12161C]">
                   <span

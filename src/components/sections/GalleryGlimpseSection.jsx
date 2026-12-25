@@ -21,7 +21,7 @@ export default function GalleryGlimpseSection() {
   return (
     <section
       id="gallery"
-      className="py-20 sm:py-24 border-b border-wb-line bg-transparent scroll-mt-[76px]"
+      className="py-20 sm:py-24 bg-transparent scroll-mt-[76px]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Header */}
@@ -61,10 +61,10 @@ export default function GalleryGlimpseSection() {
                 key={cat}
                 type="button"
                 onClick={() => setActiveCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-key border transition-colors whitespace-nowrap cursor-pointer ${
+                className={`px-4 py-1.5 rounded-full text-xs font-key transition-all whitespace-nowrap cursor-pointer ${
                   activeCategory === cat
-                    ? "bg-wb-orange text-white border-wb-orange font-bold"
-                    : "bg-white border-wb-line text-wb-ink-2 hover:text-wb-ink hover:border-wb-orange/50"
+                    ? "bg-wb-orange text-white font-bold shadow-[0_6px_16px_-6px_rgba(16,72,170,0.45)]"
+                    : "bg-white text-wb-ink-2 hover:text-wb-ink shadow-wb-sm hover:-translate-y-0.5"
                 }`}
               >
                 {cat}
@@ -97,23 +97,17 @@ export default function GalleryGlimpseSection() {
               }}
               className="group text-left wb-panel-flat overflow-hidden flex flex-col cursor-pointer"
             >
-              <div className="relative h-52 sm:h-56 bg-[#F6F9FB] flex items-center justify-center p-2.5 border-b border-wb-line overflow-hidden">
-                <img
-                  src={item.src}
-                  alt=""
-                  aria-hidden="true"
-                  className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-15 scale-110 pointer-events-none"
-                />
+              <div className="relative h-56 bg-[#F6F9FB] overflow-hidden">
                 <img
                   src={item.src}
                   alt={item.alt || item.title}
                   loading="lazy"
-                  className="relative z-10 max-h-full max-w-full object-contain rounded-lg group-hover:scale-[1.02] transition-transform duration-300"
+                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
                 />
-                <span className="absolute top-3 left-3 z-20 px-2.5 py-0.5 rounded-full text-[10px] font-key bg-white/95 border border-wb-orange/35 text-wb-orange font-semibold shadow-sm">
+                <span className="absolute top-3 left-3 z-20 px-2.5 py-0.5 rounded-full text-[10px] font-key bg-white/95 text-wb-orange font-semibold">
                   {item.category}
                 </span>
-                <span className="absolute bottom-3 right-3 z-20 p-1.5 rounded-lg bg-white/95 border border-wb-line text-wb-ink-2 group-hover:text-wb-orange group-hover:border-wb-orange/40 transition-colors shadow-sm">
+                <span className="absolute bottom-3 right-3 z-20 p-1.5 rounded-lg bg-white/95 text-wb-ink-2 group-hover:text-wb-orange transition-colors">
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </span>
               </div>

@@ -306,7 +306,7 @@ export default function Join() {
                     <select
                       value={formData.domainInterest}
                       onChange={(e) => setFormData({ ...formData, domainInterest: e.target.value })}
-                      className="w-full rounded-xl bg-[#09152a] border border-wb-line focus:border-wb-orange/40 p-3 text-xs font-key text-wb-ink focus:outline-none"
+                      className="w-full rounded-xl bg-wb-bench p-3 text-xs font-key text-wb-ink focus:outline-none"
                     >
                       <option value="Embedded Systems">Embedded Systems (ARM, STM32, Firmware)</option>
                       <option value="Internet of Things">Internet of Things (Sensors, MQTT, Telemetry)</option>

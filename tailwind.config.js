@@ -40,9 +40,9 @@ export default {
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       boxShadow: {
-        'wb-panel': '0 1px 2px rgba(18, 22, 28, 0.06), 0 18px 40px -18px rgba(18, 22, 28, 0.16)',
-        'wb-btn': 'inset 0 -3px rgba(8, 30, 74, 0.25), 0 10px 24px -10px rgba(16, 72, 170, 0.45)',
-        'wb-sm': '0 1px 3px 0 rgba(18, 22, 28, 0.08), 0 1px 2px -1px rgba(18, 22, 28, 0.06)',
+        'wb-panel': '0 24px 52px -22px rgba(16, 72, 170, 0.11)',
+        'wb-btn': '0 12px 26px -12px rgba(16, 72, 170, 0.42)',
+        'wb-sm': '0 10px 24px -12px rgba(16, 72, 170, 0.12)',
       },
     },
   },

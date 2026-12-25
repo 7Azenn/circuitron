@@ -16,7 +16,7 @@ export default function ProjectsActivitiesGlimpseSection() {
   return (
     <section
       id="projects"
-      className="py-20 sm:py-24 border-b border-wb-line bg-transparent scroll-mt-[76px]"
+      className="py-20 sm:py-24 bg-transparent scroll-mt-[76px]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Header */}
@@ -80,41 +80,35 @@ export default function ProjectsActivitiesGlimpseSection() {
                 className="group wb-panel overflow-hidden flex flex-col justify-between hover:-translate-y-0.5 transition-transform duration-200"
               >
                 <div>
-                  <div className="px-4 py-2.5 bg-wb-bench border-b border-wb-line flex items-center justify-between text-[11px] font-key">
-                    <span className="text-wb-orange font-semibold uppercase">{project.category}</span>
-                    <span className="text-wb-ink-3">{project.year}</span>
-                  </div>
-
-                  <div className="relative h-48 bg-[#F6F9FB] flex items-center justify-center p-3 border-b border-wb-line overflow-hidden">
+                  <div className="relative h-52 bg-[#F6F9FB] overflow-hidden">
                     <img
                       src={project.image}
                       alt={project.title}
                       loading="lazy"
-                      className="max-h-full max-w-full object-contain rounded-xl group-hover:scale-[1.02] transition-transform duration-300"
+                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
                     />
+                    <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-white/95 text-wb-orange font-key text-[10px] font-semibold uppercase">
+                      {project.category}
+                    </span>
+                    <span className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-white/95 text-wb-ink-3 font-key text-[10px]">
+                      {project.year}
+                    </span>
                   </div>
 
-                  <div className="p-4 sm:p-5 space-y-2.5">
+                  <div className="p-5 space-y-2.5">
                     <h3 className="font-brand font-bold text-base sm:text-lg text-[#1048AA] tracking-[-0.03em] group-hover:text-wb-orange transition-colors">
                       {project.title}
                     </h3>
                     <p className="text-xs sm:text-sm text-wb-ink-2 leading-relaxed line-clamp-2">
                       {project.description}
                     </p>
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {project.technologies.slice(0, 3).map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-2 py-0.5 rounded-lg bg-wb-bench border border-wb-line font-key text-[10px] text-wb-ink-2"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
+                    <p className="font-key text-[10.5px] text-wb-ink-3 pt-1">
+                      {project.technologies.slice(0, 3).join(" · ")}
+                    </p>
                   </div>
                 </div>
 
-                <div className="px-4 sm:px-5 py-3 border-t border-wb-line flex items-center justify-between text-xs font-ui font-semibold">
+                <div className="px-5 pb-4 pt-1 flex items-center justify-between text-xs font-ui font-semibold">
                   <button
                     type="button"
                     onClick={() => setDetailProject(project)}
@@ -162,10 +156,10 @@ export default function ProjectsActivitiesGlimpseSection() {
                   delay: shouldReduceMotion ? 0 : idx * 0.05,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="wb-panel p-4 flex flex-col justify-between space-y-3 hover:-translate-y-0.5 transition-transform duration-200"
+                className="wb-panel overflow-hidden flex flex-col justify-between hover:-translate-y-0.5 transition-transform duration-200"
               >
-                <div className="space-y-2.5">
-                  <div className="h-36 rounded-xl bg-wb-bench border border-wb-line overflow-hidden">
+                <div>
+                  <div className="h-40 bg-wb-bench overflow-hidden">
                     <img
                       src={act.image}
                       alt={act.title}
@@ -173,20 +167,22 @@ export default function ProjectsActivitiesGlimpseSection() {
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <div className="flex items-center justify-between gap-2 text-[10px] font-key">
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#E8EFFA] text-[#1048AA] font-semibold whitespace-nowrap truncate">
-                      {act.badge}
-                    </span>
-                    <span className="text-wb-ink-3 whitespace-nowrap shrink-0">{act.date}</span>
+                  <div className="p-4 space-y-2">
+                    <div className="flex items-center justify-between gap-2 text-[10px] font-key">
+                      <span className="text-[#1048AA] font-bold uppercase truncate">
+                        {act.badge}
+                      </span>
+                      <span className="text-wb-ink-3 whitespace-nowrap shrink-0">{act.date}</span>
+                    </div>
+                    <h3 className="font-brand font-bold text-sm sm:text-base text-[#1048AA] tracking-[-0.025em]">
+                      {act.title}
+                    </h3>
+                    <p className="text-xs text-wb-ink-2 leading-relaxed line-clamp-2">
+                      {act.description}
+                    </p>
                   </div>
-                  <h3 className="font-brand font-bold text-sm sm:text-base text-[#1048AA] tracking-[-0.025em]">
-                    {act.title}
-                  </h3>
-                  <p className="text-xs text-wb-ink-2 leading-relaxed line-clamp-2">
-                    {act.description}
-                  </p>
                 </div>
-                <div className="pt-2.5 border-t border-wb-line font-key text-[10px] text-wb-ink-3 flex items-center justify-between gap-2">
+                <div className="px-4 pb-4 pt-1 font-key text-[10px] text-wb-ink-3 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5 min-w-0">
                     <MapPin className="w-3 h-3 text-wb-orange shrink-0" />
                     <span className="truncate">{act.venue}</span>
@@ -217,14 +213,14 @@ export default function ProjectsActivitiesGlimpseSection() {
               className="max-w-2xl w-full wb-panel overflow-hidden max-h-[90vh] flex flex-col"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="px-5 py-3.5 bg-wb-bench border-b border-wb-line flex items-center justify-between">
+              <div className="px-5 py-3.5 bg-wb-bench flex items-center justify-between">
                 <div className="font-key text-xs text-wb-orange font-semibold">
                   {detailProject.category.toUpperCase()} · {detailProject.year}
                 </div>
                 <button
                   type="button"
                   onClick={() => setDetailProject(null)}
-                  className="p-1.5 rounded-lg bg-white border border-wb-line text-wb-ink hover:border-wb-orange cursor-pointer"
+                  className="p-1.5 rounded-lg bg-white text-wb-ink hover:text-wb-orange shadow-wb-sm cursor-pointer"
                   aria-label="Close project details"
                 >
                   <X className="w-4 h-4" />
@@ -232,7 +228,7 @@ export default function ProjectsActivitiesGlimpseSection() {
               </div>
 
               <div className="p-5 sm:p-6 overflow-y-auto space-y-5 bg-white">
-                <div className="h-60 rounded-xl bg-wb-bench border border-wb-line flex items-center justify-center p-3">
+                <div className="h-60 rounded-xl bg-wb-bench flex items-center justify-center p-3">
                   <img
                     src={detailProject.image}
                     alt={detailProject.title}
@@ -275,7 +271,7 @@ export default function ProjectsActivitiesGlimpseSection() {
                     {detailProject.technologies.map((tech) => (
                       <span
                         key={tech}
-                        className="px-2.5 py-1 rounded-lg bg-wb-bench border border-wb-line font-key text-xs text-wb-ink"
+                        className="px-2.5 py-1 rounded-lg bg-wb-bench font-key text-xs text-wb-ink"
                       >
                         {tech}
                       </span>

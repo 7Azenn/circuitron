@@ -57,14 +57,14 @@ export default function JoinSection() {
 
           <Link
             to="/contact"
-            className="inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-white/75 hover:border-white bg-transparent hover:bg-white/10 text-white font-ui font-semibold text-sm px-6 py-3.5 transition-all"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-white/15 hover:bg-white/25 text-white font-ui font-semibold text-sm px-6 py-3.5 transition-all"
           >
             <Mail className="w-4 h-4 text-white" />
             <span>Contact &amp; Campus Desk</span>
           </Link>
         </div>
 
-        <div className="pt-8 border-t border-white/20 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-key text-xs text-white/85">
+        <div className="pt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-key text-xs text-white/85">
           <a
             href={`mailto:${clubInfo.contact.email}`}
             className="hover:text-white transition-colors flex items-center gap-1.5"
